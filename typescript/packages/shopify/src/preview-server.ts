@@ -91,7 +91,12 @@ export function createOperationsPreviewHandler(deps: OperationsPreviewDeps): Req
   }
 
   return (req, res) => {
-    const url = new URL(req.url ?? "/", "http://localhost");
+    let url: URL;
+    try {
+      url = new URL(req.url ?? "/", "http://localhost");
+    } catch {
+      return send(res, 400, { error: "bad request" });
+    }
     const handoff = url.pathname === "/api/operations/refund-preview/inbox" && deps.publishObservation !== undefined;
     if (req.method === "OPTIONS" && (url.pathname === "/api/operations/refund-preview" || handoff)) {
       preflight(res);

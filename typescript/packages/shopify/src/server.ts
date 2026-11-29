@@ -211,7 +211,12 @@ export function createGateHandler(deps: GateServerDeps): RequestListener {
   }
 
   return (req, res) => {
-    const url = new URL(req.url ?? "/", "http://localhost");
+    let url: URL;
+    try {
+      url = new URL(req.url ?? "/", "http://localhost");
+    } catch {
+      return send(res, 400, { error: "bad request" });
+    }
     const route = `${req.method} ${url.pathname}`;
     if (url.pathname === "/api/operations/refund-preview") {
       previewHandler(req, res);
