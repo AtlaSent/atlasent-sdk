@@ -1,6 +1,6 @@
 import { createHmac } from "node:crypto";
 import { createServer, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
+import { connect, type AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { InMemoryLedger, refundNote } from "../src/ledger.js";
 import { createGateHandler } from "../src/server.js";
@@ -170,6 +170,20 @@ describe("POST /api/refunds (the admin button)", () => {
     const res = await fetch(`${s.base}/api/refunds`, { method: "OPTIONS" });
     expect(res.status).toBe(204);
     expect(res.headers.get("access-control-allow-headers")).toMatch(/authorization/);
+  });
+
+  it("answers a malformed request target with 400 and keeps serving", async () => {
+    const s = await start();
+    const port = (server!.address() as AddressInfo).port;
+    const statusLine = await new Promise<string>((resolve) => {
+      const sock = connect(port, "127.0.0.1", () => sock.write("GET // HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n"));
+      let buf = "";
+      sock.on("data", (d) => (buf += d));
+      sock.on("close", () => resolve(buf.split("\r\n")[0] ?? ""));
+      sock.on("error", () => resolve(buf.split("\r\n")[0] ?? ""));
+    });
+    expect(statusLine).toBe("HTTP/1.1 400 Bad Request");
+    expect((await fetch(`${s.base}/healthz`)).status).toBe(200);
   });
 });
 

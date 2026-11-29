@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { createHmac } from "node:crypto";
 import { createServer, type Server } from "node:http";
-import type { AddressInfo } from "node:net";
+import { connect, type AddressInfo } from "node:net";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createOperationsPreviewHandler, type OperationsPreviewDeps } from "../src/preview-server.js";
@@ -109,6 +109,21 @@ describe("standalone read-only preview server", () => {
     expect(response.status).toBe(204);
     expect(response.headers.get("access-control-allow-methods")).toBe("POST, OPTIONS");
     expect(await (await fetch(s.base + "/healthz")).json()).toEqual({ ok: true, mode: "read_only" });
+    expect(s.adminFor).not.toHaveBeenCalled();
+  });
+
+  it("answers a malformed request target with 400 and keeps serving", async () => {
+    const s = await start();
+    const port = (server!.address() as AddressInfo).port;
+    const statusLine = await new Promise<string>((resolve) => {
+      const sock = connect(port, "127.0.0.1", () => sock.write("GET // HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n"));
+      let buf = "";
+      sock.on("data", (d) => (buf += d));
+      sock.on("close", () => resolve(buf.split("\r\n")[0] ?? ""));
+      sock.on("error", () => resolve(buf.split("\r\n")[0] ?? ""));
+    });
+    expect(statusLine).toBe("HTTP/1.1 400 Bad Request");
+    expect((await fetch(s.base + "/healthz")).status).toBe(200);
     expect(s.adminFor).not.toHaveBeenCalled();
   });
 
