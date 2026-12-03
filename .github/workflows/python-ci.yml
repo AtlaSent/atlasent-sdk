@@ -67,3 +67,24 @@ jobs:
                   ok = False
           sys.exit(0 if ok else 1)
           PY
+
+      - name: Install the built wheel as a consumer (no editable checkout)
+        if: matrix.python-version == '3.12'
+        run: |
+          set -euo pipefail
+          python -m pip install build
+          python -m build --wheel --outdir "$RUNNER_TEMP/sdk-wheel"
+          python -m venv "$RUNNER_TEMP/sdk-consumer"
+          consumer="$RUNNER_TEMP/sdk-consumer/bin/python"
+          "$consumer" -m pip install "$RUNNER_TEMP"/sdk-wheel/*.whl
+          cd "$RUNNER_TEMP"
+          "$consumer" -I - <<'PY'
+          import pathlib, sys
+          import atlasent
+          from atlasent import AtlaSentClient, protect, evaluate, verify
+          assert pathlib.Path(atlasent.__file__).resolve().is_relative_to(pathlib.Path(sys.prefix).resolve())
+          assert all(callable(f) for f in (AtlaSentClient, protect, evaluate, verify))
+          assert atlasent.PRODUCTION_DEPLOY_ACTION == "production.deploy"
+          print("Installed wheel: public imports and action constant verified")
+          PY
+          "$RUNNER_TEMP/sdk-consumer/bin/atlasent-verify-bundle" --help >/dev/null
