@@ -67,3 +67,16 @@ jobs:
         # the budget only needs to run once, on the newest matrix leg.
         if: matrix.node-version == '22.x'
         run: npm run size
+
+      - name: Install the built tarball as a consumer (no repository imports)
+        if: matrix.node-version == '22.x'
+        run: |
+          set -euo pipefail
+          tgz="$(npm pack --pack-destination "$RUNNER_TEMP" | tail -1)"
+          consumer="$(mktemp -d "$RUNNER_TEMP/sdk-consumer.XXXXXX")"
+          cd "$consumer"
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/$tgz"
+          node --input-type=module -e 'import assert from "node:assert/strict"; import { AtlaSentClient, protect, withPermit } from "@atlasent/sdk"; for (const f of [AtlaSentClient, protect, withPermit]) assert.equal(typeof f, "function")'
+          node -e 'const assert = require("node:assert/strict"); const sdk = require("@atlasent/sdk"); for (const f of [sdk.AtlaSentClient, sdk.protect, sdk.withPermit]) assert.equal(typeof f, "function")'
+          node --input-type=module -e 'import assert from "node:assert/strict"; import { PRODUCTION_DEPLOY_ACTION } from "@atlasent/sdk"; assert.equal(PRODUCTION_DEPLOY_ACTION, "production.deploy")'
