@@ -6,20 +6,20 @@ import json
 import sys
 
 
+_USAGE = (
+    "Usage: atlasent-verify-bundle <bundle.json> <keyset.json>\n"
+    "  bundle.json  — evidence bundle exported from /v1-export-audit-stream\n"
+    "  keyset.json  — authority public key set (?pubkey=true on same endpoint)"
+)
+
+
 def main() -> None:
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        print(_USAGE)
+        return
+
     if len(sys.argv) != 3:
-        print(
-            "Usage: atlasent-verify-bundle <bundle.json> <keyset.json>",
-            file=sys.stderr,
-        )
-        print(
-            "  bundle.json  — evidence bundle exported from /v1-export-audit-stream",
-            file=sys.stderr,
-        )
-        print(
-            "  keyset.json  — authority public key set (?pubkey=true on same endpoint)",
-            file=sys.stderr,
-        )
+        print(_USAGE, file=sys.stderr)
         sys.exit(2)
 
     bundle_path, keyset_path = sys.argv[1], sys.argv[2]
