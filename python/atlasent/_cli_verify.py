@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import sys
 
-
 _USAGE = (
     "Usage: atlasent-verify-bundle <bundle.json> <keyset.json>\n"
     "  bundle.json  — evidence bundle exported from /v1-export-audit-stream\n"
