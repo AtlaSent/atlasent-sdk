@@ -364,9 +364,8 @@ gateway serves no function at the bare host, so a bare `https://api.atlasent.io`
 
 ## Requirements
 
-- Python **3.10+** (for `str | None` unions and
-  `datetime.UTC`).
-- `httpx >= 0.24`, `pydantic >= 2.0`.
+- Python **3.10+**.
+- Installing the SDK installs its required `httpx` and `pydantic` versions.
 
 ## Related
 

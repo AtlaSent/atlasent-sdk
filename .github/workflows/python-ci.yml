@@ -69,7 +69,7 @@ jobs:
           PY
 
       - name: Install the built wheel as a consumer (no editable checkout)
-        if: matrix.python-version == '3.12'
+        if: matrix.python-version == '3.10' || matrix.python-version == '3.12'
         run: |
           set -euo pipefail
           python -m pip install build
@@ -88,3 +88,11 @@ jobs:
           print("Installed wheel: public imports and action constant verified")
           PY
           "$RUNNER_TEMP/sdk-consumer/bin/atlasent-verify-bundle" --help >/dev/null
+          wheel=("$RUNNER_TEMP"/sdk-wheel/*.whl)
+          "$consumer" -m pip install "${wheel[0]}[verify]"
+          "$consumer" -m pip check
+          "$consumer" -I - <<'PY'
+          from importlib.metadata import metadata
+          import atlasent.verify_permit_v4
+          assert metadata("atlasent")["Requires-Python"] == ">=3.10"
+          PY
