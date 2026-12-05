@@ -88,3 +88,25 @@ jobs:
           print("Installed wheel: public imports and action constant verified")
           PY
           "$RUNNER_TEMP/sdk-consumer/bin/atlasent-verify-bundle" --help >/dev/null
+
+      # The wheel advertises Python 3.9. Exercise its consumer dependencies
+      # independently of the newer lint and test tools in the dev extra.
+      - name: Set up the oldest supported consumer Python
+        if: matrix.python-version == '3.12'
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.9'
+
+      - name: Install the wheel and verification extra on Python 3.9
+        if: matrix.python-version == '3.12'
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          python -m venv sdk-consumer-39
+          consumer="$RUNNER_TEMP/sdk-consumer-39/bin/python"
+          wheel=(sdk-wheel/*.whl)
+          test "${#wheel[@]}" -eq 1
+          "$consumer" -m pip install "./${wheel[0]}[verify]"
+          "$consumer" -m pip check
+          "$consumer" -I -c 'import sys; assert sys.version_info[:2] == (3, 9); from atlasent import AtlaSentClient; import atlasent.verify_permit_v4'
+          sdk-consumer-39/bin/atlasent-verify-bundle --help
