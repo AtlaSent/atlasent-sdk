@@ -25,7 +25,8 @@ defaults:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # setup-python has a 3.9 distribution on Noble for the wheel smoke step.
+    runs-on: ${{ matrix.python-version == '3.12' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
