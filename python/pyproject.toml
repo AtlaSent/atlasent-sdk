@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "AtlaSent Python SDK: check that the organization authorized a consequential action before it runs, with signed proof your auditor can verify."
 readme = "README.md"
 license = "Apache-2.0"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [
     { name = "AtlaSent Systems Inc.", email = "sdk@atlasent.io" },
 ]
@@ -17,7 +17,6 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
