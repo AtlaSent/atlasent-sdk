@@ -7,7 +7,7 @@ Cursor, Enforce, Behavior, etc.).
 
 ## Filing issues
 
-Use [GitHub Issues](https://github.com/AtlaSent-Systems-Inc/atlasent-sdk/issues)
+Use [GitHub Issues](https://github.com/AtlaSent/atlasent-sdk/issues)
 for bugs and feature requests. Please include:
 
 - The SDK/package and version affected (e.g. `atlasent 2.15.0`,

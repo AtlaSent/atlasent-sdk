@@ -71,8 +71,8 @@ the helper deliberately omits optional broker `request_hash` because claim
 consumers do not supply that expected commitment.
 
 Existing contracts:
-[agent identity broker](https://github.com/AtlaSent/atlasent-api/blob/main/docs/runbooks/AGENT_ACTOR_IDENTITY_MINT.md),
-[claim-time runtime handler](https://github.com/AtlaSent/atlasent-api/blob/main/supabase/functions/v1-approvals/handler.ts).
+agent identity broker,
+claim-time runtime handler.
 
 Omitting the integration preserves evaluation/verification requests without
 identity fields and legacy `approved` claims. **This is transport support, not
@@ -82,7 +82,7 @@ appropriate identity and approvals. No broker is configured automatically by
 the CLI or server entrypoint, and this source change adds no secret or grant.
 Live broker, merchant authority, source facts, distributed reservations and
 budgets, native Shopify outcomes and the fourteen-control acceptance remain
-open under [API #4656](https://github.com/AtlaSent/atlasent-api/issues/4656).
+open under API #4656.
 
 ### Explicit agent-key identity in terminal commands
 
@@ -318,7 +318,7 @@ Commerce Operations Autopilot product.
 
 ## Explicit Action Inbox Observe handoff (internal/staging integration)
 
-This uses API [#4727](https://github.com/AtlaSent/atlasent-api/pull/4727)'s
+This uses API #4727's
 `POST /v1-connectors/{id}/observations`, **not** the generic event ingest
 route that also evaluates cross-system rules. Deploy and verify that runtime
 route before running this integration. Source code is not deployment proof.
@@ -390,7 +390,7 @@ TEST outcome/readback/export remain open. Do not call the product released.
 ## The policy
 
 The decision is made by the AtlaSent org's `finance.payment.authorize`
-bundle, not by this package. The rules are atlasent-api
+bundle, not by this package. The rules are the runtime's
 `examples/fake-store-refunds/policy.json` (first match wins, nothing matching
 denies):
 

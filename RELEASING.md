@@ -14,7 +14,7 @@ It refuses unless the tag pusher or dispatcher, and anyone re-running the
 attempt, is on that list, so a tag pushed by anyone else publishes nothing.
 `production-dispatcher-guard.yml` fails the build if a publish job lacks the
 check. Adding a person is a reviewed change to that file plus a
-DECISION_LEDGER entry in `atlasent-internal`.
+DECISION_LEDGER entry in AtlaSent's internal records.
 
 ## Tag convention
 

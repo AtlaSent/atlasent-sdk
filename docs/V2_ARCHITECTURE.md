@@ -230,7 +230,7 @@ supports `request_keys: None` for GET-only endpoints and a
 4. **`runRedteamScenario` + schema.** Developer-facing path for
    running the shared scenario library locally.
 5. **Tag 2.0.0 on both SDKs.** Matches the coordinated release across
-   `atlasent-api` + `atlasent-console`.
+   the AtlaSent runtime + the AtlaSent console.
 
 Each step ships as a minor on the 1.x line (1.5.0 → 1.6.0 → …). The
 2.0.0 tag coincides with the coordinated cross-repo release, not a

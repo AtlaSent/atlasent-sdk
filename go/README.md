@@ -2,7 +2,11 @@
 
 [![pkg.go.dev](https://pkg.go.dev/badge/github.com/atlasent-systems-inc/atlasent-sdk/go/v2.svg)](https://pkg.go.dev/github.com/atlasent-systems-inc/atlasent-sdk/go/v2)
 
-The official AtlaSent Go SDK — execution-time authorization for AI agents.
+The official AtlaSent Go SDK: execution-time authorization for consequential
+actions, including AI agent actions.
+
+**Preview.** No Go module version has been tagged yet, so `@latest` resolves to
+a pseudo-version of `main`. Pin a commit if you depend on it.
 
 ## Installation
 

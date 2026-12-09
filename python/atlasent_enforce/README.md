@@ -7,7 +7,7 @@ fails closed on any error condition, and never gives the caller a way
 to skip straight to `execute`.
 
 Spec: `contract/ENFORCE_PACK.md` in
-[atlasent-sdk](https://github.com/AtlaSent-Systems-Inc/atlasent-sdk).
+[atlasent-sdk](https://github.com/AtlaSent/atlasent-sdk).
 SIM-01..SIM-12 (`contract/scenarios/`) gate every release.
 
 ## Install
@@ -95,4 +95,4 @@ without executing, use the v1 client (`atlasent` package) directly.
 
 ## License
 
-Apache-2.0 — see [LICENSE](https://github.com/AtlaSent-Systems-Inc/atlasent-sdk/blob/main/LICENSE)
+Apache-2.0 — see [LICENSE](https://github.com/AtlaSent/atlasent-sdk/blob/main/LICENSE)

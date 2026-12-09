@@ -49,7 +49,7 @@ A small SDK compatibility/re-export module may remain after T-01 if it is useful
 
 ## Package location
 
-The canonical package remains `atlasent-api/packages/types`.
+The canonical package remains `runtime/packages/types`.
 
 A separate `atlasent-types` repository is not required. Independent package versioning/release cadence is already achievable with the `types-v*` publication workflow while keeping the wire definitions next to the runtime that implements the contract.
 
@@ -90,7 +90,7 @@ First publication does not itself authorize the SDK migration.
 5. Add the exact published `@atlasent/types` version as a regular SDK dependency.
 6. Migrate exact/compatible types first while preserving `@atlasent/sdk` names.
 7. Golden-diff generated `dist/index.d.ts` before/after; a non-breaking source migration must not silently change the public declaration contract.
-8. Compile/test real downstream consumers, especially production consumers in `atlasent-api`, before release.
+8. Compile/test real downstream consumers, especially production consumers in the AtlaSent runtime, before release.
 9. Handle incompatible remainder deliberately with adapters/deprecation and a major SDK release only when unavoidable.
 10. Delete/rename legacy local type files only after no independent wire definitions remain.
 

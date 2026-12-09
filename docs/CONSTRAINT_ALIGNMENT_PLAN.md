@@ -9,10 +9,10 @@ long as each is **documented and bounded**. We do **not** force convergence acro
 all dialects during V1. Specifically:
 
 - **Canonical vocabulary alignment is COMPLETE.** The canonical target remains
-  `atlasent-api/packages/types/schemas/policy-rule.schema.json`, with the long-form
+  `runtime/packages/types/schemas/policy-rule.schema.json`, with the long-form
   operator set: `equals, not_equals, greater_than, greater_than_or_equal,
   less_than, less_than_or_equal, in, not_in, contains, regex, exists, prefix`. The
-  console `RuleCondition` mirror (`atlasent-console/packages/types/src/policy.ts`)
+  console `RuleCondition` mirror (`console/packages/types/src/policy.ts`)
   is aligned to this set (WS2).
 - **Runtime / evaluator representation convergence is POST-V1.** The runtime
   dialects (below) are intentionally not unified onto the canonical vocabulary for
@@ -32,19 +32,19 @@ the canonical row is a V1 convergence target — the rest are accepted as-is for
 
 | # | Dialect / surface | Location | Shape & operator vocabulary | Role | V1 status |
 |---|---|---|---|---|---|
-| **A** | **API canonical policy-rule schema** | `atlasent-api/packages/types/schemas/policy-rule.schema.json` (+ `@atlasent/types`) | flat `conditions[]` of `{condition_group, field_path, operator, value_json}`; long-form ops `equals/not_equals/greater_than/greater_than_or_equal/less_than/less_than_or_equal/in/not_in/contains/regex/exists/prefix` | **Canonical** authoring/storage source of truth | ✅ canonical target (settled) |
-| **B** | **Console `RuleCondition` mirror** | `atlasent-console/packages/types/src/policy.ts` | `{field_path, operator, value_json}`; same long-form set **+** back-compat `not_contains`/`not_exists` (flagged non-canonical) | Console-side mirror of A | ✅ aligned to A (WS2) |
-| **C** | **API SDK runtime engine dialect** | `atlasent-api/packages/sdk/src/rules.ts` (≡ `_shared/rules.ts`, `rules-sync`) | `templates[].when{all\|any\|none\|not}` of operator-keyed objects; ops `eq/neq/gt/gte/lt/lte/in/nin/contains/startswith/endswith/regex/exists/has_any/has_all/subset_of` + logical combinators; decision `decision`+`deny_code` | Runtime evaluation language for `/v1-evaluate`; the 21 packs author here | ⚠️ frozen — **A↔C gap → atlasent-api#1042** |
+| **A** | **API canonical policy-rule schema** | `runtime/packages/types/schemas/policy-rule.schema.json` (+ `@atlasent/types`) | flat `conditions[]` of `{condition_group, field_path, operator, value_json}`; long-form ops `equals/not_equals/greater_than/greater_than_or_equal/less_than/less_than_or_equal/in/not_in/contains/regex/exists/prefix` | **Canonical** authoring/storage source of truth | ✅ canonical target (settled) |
+| **B** | **Console `RuleCondition` mirror** | `console/packages/types/src/policy.ts` | `{field_path, operator, value_json}`; same long-form set **+** back-compat `not_contains`/`not_exists` (flagged non-canonical) | Console-side mirror of A | ✅ aligned to A (WS2) |
+| **C** | **API SDK runtime engine dialect** | `runtime/packages/sdk/src/rules.ts` (≡ `_shared/rules.ts`, `rules-sync`) | `templates[].when{all\|any\|none\|not}` of operator-keyed objects; ops `eq/neq/gt/gte/lt/lte/in/nin/contains/startswith/endswith/regex/exists/has_any/has_all/subset_of` + logical combinators; decision `decision`+`deny_code` | Runtime evaluation language for `/v1-evaluate`; the 21 packs author here | ⚠️ frozen — **A↔C gap → runtime #1042** |
 | **D** | **Standalone SDK public policy document** | `atlasent-sdk/contract/schemas/policy.schema.json` | `rules[].match` nesting `agent`/`action`/`context.<key>` matchers (stringMatcher/valueMatcher); `effect: allow/deny` | Author-side example/fixture lint format (SDKs never parse policies at runtime) | ⚠️ frozen — no breaking change in V1 |
-| **E** | **Console runtime evaluator shorthand** | `atlasent-console/.../_shared/evaluator.ts` (+ persisted `conditions_json`) | `{field, op, value, valueField}` in `ifAll`/`ifAny`; shorthand ops `eq/neq/gt/gte/lt/lte/in/notIn/missing/present/before/after/withinSeconds` | **Active V1 runtime contract** for console-authored policies | ⚠️ frozen — convergence post-V1 (§5) |
-| **F** | **Console guard/CLI string DSL** | `atlasent-console/packages/sdk/src/policy/condition.ts` | string-expression DSL (`"content_length > 200"`, `"repo_visibility == public"`) + boolean flags (`secret_detected`, `branch_protected`, …); `PolicyRule { action_types[] }` | Local guard/CLI pre-checks (the `atlasent` package) | ⚠️ frozen — bounded local form, not a wire/storage type |
+| **E** | **Console runtime evaluator shorthand** | `console/.../_shared/evaluator.ts` (+ persisted `conditions_json`) | `{field, op, value, valueField}` in `ifAll`/`ifAny`; shorthand ops `eq/neq/gt/gte/lt/lte/in/notIn/missing/present/before/after/withinSeconds` | **Active V1 runtime contract** for console-authored policies | ⚠️ frozen — convergence post-V1 (§5) |
+| **F** | **Console guard/CLI string DSL** | `console/packages/sdk/src/policy/condition.ts` | string-expression DSL (`"content_length > 200"`, `"repo_visibility == public"`) + boolean flags (`secret_detected`, `branch_protected`, …); `PolicyRule { action_types[] }` | Local guard/CLI pre-checks (the `atlasent` package) | ⚠️ frozen — bounded local form, not a wire/storage type |
 
 Layer mapping: **A** + **B** are the *rule-row authoring/storage model* (two
 instances of the same model). **C** is the *runtime rule-engine DSL*. **D** is the
 *SDK policy-document example format*. **E** is the *console's own edge runtime*
 representation (the active V1 contract for console policies). **F** is a
 *local-only guard/CLI* expression form. See the three-model framing in the next
-section and `atlasent-api/docs/TWO_RULE_SYSTEMS.md`.
+section and `runtime/docs/TWO_RULE_SYSTEMS.md`.
 
 ### Tracking
 
@@ -68,17 +68,17 @@ stabilization** — it is the most important outcome of this investigation.
 
 ## Architecture decision (settled)
 
-**Policy types move under API ownership.** `atlasent-api/packages/types` becomes
+**Policy types move under API ownership.** `runtime/packages/types` becomes
 the canonical home for the policy rule/condition types. Ownership flows in one
 direction:
 
 ```
-atlasent-api/packages/types   (canonical — runtime/API is the execution authority)
+runtime/packages/types   (canonical — runtime/API is the execution authority)
         │
         ├─► atlasent-sdk        re-exports (never redefines; honors the existing
-        │                       "wire types source of truth is atlasent-api" invariant)
+        │                       "wire types source of truth is the AtlaSent runtime" invariant)
         │
-        └─► atlasent-console    consumes (drops local ownership of these types)
+        └─► the AtlaSent console    consumes (drops local ownership of these types)
 ```
 
 Rationale:
@@ -87,7 +87,7 @@ Rationale:
 - The **console is a consumer**, not an owner. Its
   `packages/types/src/policy.ts` becomes a thin re-export of the API types.
 - **SDK re-exports** continue to honor the existing `atlasent-sdk/CLAUDE.md`
-  invariant ("wire types source of truth is `atlasent-api/packages/types/`; SDK
+  invariant ("wire types source of truth is `runtime/packages/types/`; SDK
   re-exports, never redefines independently").
 - **No new shared package** (e.g. `@atlasent/policy-types`) is introduced until
   V1 runtime convergence and semantic stabilization are complete. Extracting a
@@ -129,7 +129,7 @@ rewriting the production engine (2) or violating SDK doctrine (3).
 
 **Decision (settled):** keep systems (2) and (3) separate. The plan unifies only
 the rule-row model (WS1–WS2) and documents the relationship among all three in
-`atlasent-api/docs/TWO_RULE_SYSTEMS.md`. WS3 and WS4 are re-scoped to
+`runtime/docs/TWO_RULE_SYSTEMS.md`. WS3 and WS4 are re-scoped to
 documentation accordingly (see below).
 
 ## Goal
@@ -175,7 +175,7 @@ Three of the columns below are the rule-row model in different states of
 divergence (the unification targets). The **packs** column is the separate runtime
 engine DSL, shown for contrast only — *not* a conversion target.
 
-| Aspect | SDK contract (`atlasent-sdk/contract/schemas/policy.schema.json`) | API packs — engine DSL *(separate system, not converted)* | Console UI (`conditions_json`) | Console types (`atlasent-console/packages/types/src/policy.ts`) |
+| Aspect | SDK contract (`atlasent-sdk/contract/schemas/policy.schema.json`) | API packs — engine DSL *(separate system, not converted)* | Console UI (`conditions_json`) | Console types (`console/packages/types/src/policy.ts`) |
 |---|---|---|---|---|
 | Rule container | `rules[].match` | `rules.templates[].when` | `conditions_json[]` | `conditions[]` (`RuleCondition`) |
 | Field key | nested `agent`/`action`/`context.<f>` | `field` | `field` | `field_path` |
@@ -193,7 +193,7 @@ others.
 
 ## Target canonical schema (v1)
 
-A single normalized rule shape, **owned by `atlasent-api/packages/types`**,
+A single normalized rule shape, **owned by `runtime/packages/types`**,
 hardened into a formal JSON Schema that the SDK re-exports and the console
 consumes.
 
@@ -258,7 +258,7 @@ author-friendly shorthand, but these are presentation aliases only. They MUST be
 expanded to the canonical long-form names before persistence or transmission —
 canonical storage and wire formats never contain shorthand. A single bidirectional
 mapping table (shorthand ⇄ canonical) lives with the canonical types in
-`atlasent-api/packages/types` and is the only place the aliasing is defined.
+`runtime/packages/types` and is the only place the aliasing is defined.
 
 | Shorthand (UI) | Canonical (storage/wire) |
 |---|---|
@@ -288,9 +288,9 @@ The SDK's nested `match.agent/action/context` collapses to flat
 ## Workstreams
 
 ### 1. Canonical types in the API (foundation)
-- **Move the rule-row types into `atlasent-api/packages/types`.** Today
+- **Move the rule-row types into `runtime/packages/types`.** Today
   `ConditionOperator`/`RuleEffect`/`RuleCondition`/`PolicyRule` are defined only in
-  `atlasent-console/packages/types/src/policy.ts`; the API types package exists but
+  `console/packages/types/src/policy.ts`; the API types package exists but
   holds only governance/context types. Add a `policy.ts` (rule-row types +
   canonical operator vocabulary + shorthand mapping table) and export it from the
   package `index.ts`. This makes the API the canonical owner per the architecture
@@ -381,7 +381,7 @@ during WS3 found:
 
 Re-scoped deliverable: document the SDK policy-document model as the **third**
 representation alongside the engine DSL and the rule-row model (folded into the
-same `atlasent-api/docs/TWO_RULE_SYSTEMS.md` doc, now a three-model reference).
+same `runtime/docs/TWO_RULE_SYSTEMS.md` doc, now a three-model reference).
 **No SDK code, schema, or type change.** The `rules.ts` byte-identical and
 contract-first invariants are therefore untouched. If a first-class SDK
 policy-authoring API is ever wanted, it begins as a `contract/` proposal — not as
@@ -413,15 +413,15 @@ rewriting the production evaluate path. Re-scoped to documentation + guard rails
 
 ## Sequencing
 
-1. WS1 canonical types in `atlasent-api/packages/types` + JSON Schema + fixtures. **(done — PR atlasent-api#1036)**
-2. WS4 **re-scoped** to the three-model mapping doc, no pack conversion. **(done — PR atlasent-api#1036, sdk#337)**
+1. WS1 canonical types in `runtime/packages/types` + JSON Schema + fixtures. **(done — PR runtime #1036)**
+2. WS4 **re-scoped** to the three-model mapping doc, no pack conversion. **(done — PR runtime #1036, sdk#337)**
 3. WS3 **re-scoped** to documenting the SDK policy document as the third model; no SDK code change. **(done — same doc)**
 4. WS2 console aligns its `ConditionOperator` + adds tested shorthand⇄canonical bridges; no behavior change. **(done — PR console#594)**
 5. WS5 **replaced** by the post-V1 convergence plan (evaluator dual-accept → parity tests → builders migrate one at a time → shorthand deprecated last). **(plan only; no V1 code)**
 
 ## Resolved decisions
 
-- **Package home** — *Resolved:* canonical home is `atlasent-api/packages/types`
+- **Package home** — *Resolved:* canonical home is `runtime/packages/types`
   (API ownership). No new shared package until post-V1 runtime convergence.
   SDK re-exports; console consumes.
 - **Operator labels** — *Resolved:* canonical storage/wire uses long-form names;
@@ -445,20 +445,20 @@ rewriting the production evaluate path. Re-scoped to documentation + guard rails
 
 ## Affected files (index)
 
-- `atlasent-api/packages/types/src/policy.ts` (**new** — canonical rule-row types + operator vocabulary + shorthand map)
-- `atlasent-api/packages/types/src/index.ts` (export policy types)
-- `atlasent-api/packages/types/.../policy-rule.schema.json` (**new** — canonical JSON Schema)
-- `atlasent-api/supabase/functions/_shared/layered-evaluator.ts` (drop duplicate types; import from package)
-- `atlasent-api/packages/packs/src/packs/*` (21 packs convert)
-- `atlasent-api/packages/packs/src/index.ts` (+ build-time validator)
+- `runtime/packages/types/src/policy.ts` (**new** — canonical rule-row types + operator vocabulary + shorthand map)
+- `runtime/packages/types/src/index.ts` (export policy types)
+- `runtime/packages/types/.../policy-rule.schema.json` (**new** — canonical JSON Schema)
+- `runtime/supabase/functions/_shared/layered-evaluator.ts` (drop duplicate types; import from package)
+- `runtime/packages/packs/src/packs/*` (21 packs convert)
+- `runtime/packages/packs/src/index.ts` (+ build-time validator)
 - `atlasent-sdk/contract/schemas/policy.schema.json` (re-point at canonical + repair malformed JSON)
 - `atlasent-sdk/contract/vectors/policies/*.json` (migrate)
 - `atlasent-sdk/typescript/src/{types.ts,evidenceEngine.ts,protect.ts}` (re-export API types; + new builder/validator)
 - `atlasent-sdk/python/atlasent/models.py` (+ new builder/validator)
-- `atlasent-console/packages/types/src/policy.ts` (replace definitions with re-exports of API types)
-- `atlasent-console/src/pages/PolicyBuilderPage.tsx` (shorthand→canonical on serialize)
-- `atlasent-console/src/pages/ConstraintBuilder.tsx` (deprecation path V1→V3)
-- `atlasent-console/src/components/policy/TemplateEditorModal.tsx`
-- `atlasent-console/src/hooks/usePolicyBundles.ts`
-- `atlasent-console/src/lib/api/rpc-client.ts`
+- `console/packages/types/src/policy.ts` (replace definitions with re-exports of API types)
+- `console/src/pages/PolicyBuilderPage.tsx` (shorthand→canonical on serialize)
+- `console/src/pages/ConstraintBuilder.tsx` (deprecation path V1→V3)
+- `console/src/components/policy/TemplateEditorModal.tsx`
+- `console/src/hooks/usePolicyBundles.ts`
+- `console/src/lib/api/rpc-client.ts`
 </content>

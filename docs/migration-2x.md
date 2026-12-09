@@ -10,7 +10,7 @@ migration steps for consumers upgrading from `@atlasent/sdk@1.x` to `2.x`.
 `@atlasent/sdk@2.x` ships three categories of change:
 
 1. **Wire-format reconciliation** (breaking) — the request/response body
-   fields changed to match the canonical `atlasent-api` wire contract.
+   fields changed to match the canonical AtlaSent runtime wire contract.
 2. **New capability-layer APIs** (additive) — batch evaluation, SSE streaming,
    and a read-only GraphQL endpoint (V2 Wave A).
 3. **New error class** (additive, soft-breaking) — `AtlaSentEscalateError`
@@ -361,7 +361,7 @@ import type {
 
 ## 7. Getting help
 
-- GitHub Issues: https://github.com/Atlasent/atlasent-sdk/issues
+- GitHub Issues: https://github.com/AtlaSent/atlasent-sdk/issues
 - CHANGELOG: [`typescript/CHANGELOG.md`](../typescript/CHANGELOG.md)
 - BVS integration: [`typescript/packages/behavior/`](../typescript/packages/behavior/)
 - V2 Wave A spec: [`contract/ENFORCE_PACK.md`](../contract/ENFORCE_PACK.md)

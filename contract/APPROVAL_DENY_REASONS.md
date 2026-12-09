@@ -1,6 +1,6 @@
 # Approval-artifact deny reasons
 
-Stable strings returned by `verifyApprovalArtifact()` (atlasent-console + atlasent-api `_shared/approval_artifact.ts`). The strings are part of the contract — auditors and SDKs match on them, so changing the wording is a wire-format change. Add new reasons by appending; never rename or repurpose an existing one.
+Stable strings returned by `verifyApprovalArtifact()` (the AtlaSent console + the AtlaSent runtime `_shared/approval_artifact.ts`). The strings are part of the contract — auditors and SDKs match on them, so changing the wording is a wire-format change. Add new reasons by appending; never rename or repurpose an existing one.
 
 ## Order of checks
 
@@ -123,4 +123,4 @@ The `deny_code` is a coarse-grained machine-actionable identifier; the `deny_rea
 
 ## Test vectors
 
-`atlasent-sdk/contract/vectors/approval-artifact/` ships a fixture for each negative reason plus `valid` and `replay`. Each fixture is self-describing — verifier inputs and expected outcome ride alongside the artifact, so the same JSON files can be loaded directly by Deno tests in atlasent-console and atlasent-api.
+`atlasent-sdk/contract/vectors/approval-artifact/` ships a fixture for each negative reason plus `valid` and `replay`. Each fixture is self-describing — verifier inputs and expected outcome ride alongside the artifact, so the same JSON files can be loaded directly by Deno tests in the AtlaSent console and the AtlaSent runtime.

@@ -44,8 +44,8 @@ Remaining to close out the current SDK-publishing arc:
 
 Known gaps tracked for later phases:
 
-- Batch evaluate (blocked on atlasent-api `/v1/evaluate/batch` endpoint).
-- Streaming evaluate (blocked on atlasent-api SSE endpoint).
+- Batch evaluate (blocked on the AtlaSent runtime `/v1/evaluate/batch` endpoint).
+- Streaming evaluate (blocked on the AtlaSent runtime SSE endpoint).
 - Sentry breadcrumbs on retry (Phase 2 stretch goal).
 
 ## Phase 1 — Stabilization & Pilot Readiness (SDK slice)
@@ -55,7 +55,7 @@ plus the framework guards required for pilot deployments.
 
 1. **TS SDK published** — `@atlasent/sdk` **2.11.0 on npm** (tag: `typescript-v2.11.0`).
    `@atlasent/types` lives in
-   `atlasent-api/packages/types`; whether it ships as a separate npm
+   `runtime/packages/types`; whether it ships as a separate npm
    package or folds into `@atlasent/sdk` is open.
 2. **Python SDK published** — `atlasent` **2.11.0 on PyPI** (tag: `python-v2.11.0`).
    Sync + async clients, `protect()` / `authorize()` / `gate()` /
@@ -66,7 +66,7 @@ plus the framework guards required for pilot deployments.
 5. **Offline verifier** — `@atlasent/verify` zero-dep Node CLI +
    library packaged. `verify_audit_bundle()` ships in both
    `atlasent` (Python) and TS SDK.
-6. **SSO-aware types** — once `atlasent-api/v1-sso` ships, export
+6. **SSO-aware types** — once `runtime/v1-sso` ships, export
    `SsoConnection`, `SsoJitRule`, `SsoEvent` from `@atlasent/types`.
 
 ### Shipped (Phase 1, through 2026-05-11)
@@ -87,7 +87,7 @@ plus the framework guards required for pilot deployments.
     13 tests green.
   - `@atlasent/cursor` — `withCursorGuard(tools, client, opts)`. 13
     tests green.
-- SCIM groups endpoint types mirroring atlasent-api.
+- SCIM groups endpoint types mirroring the AtlaSent runtime.
 - Typed decision/error/outcome models with `body.error` primary surface.
 - Sandbox diff, delegation propagation, heterogeneous quorum types.
 
@@ -99,8 +99,8 @@ on top of the stable contract.
 - ✅ **Retries with jitter** — `authorize()` / `protect()` retry transient 429 (`Retry-After` honoured as backoff floor) and 5xx. Full jitter, `maxAttempts: 3`, cap 10 s. Shipped in 2.11.0.
 - ✅ **Unified decision type** — `DecisionValue = Literal["allow","deny","hold","escalate"]` exported from Python `atlasent` (mirrors TS `Decision`). `Permit.permit_expires_at` added (mirrors TS `permitExpiresAt`). `EvaluateResult.reasons: list[str]` added (mirrors TS `reasons: string[]`). Shipped in 2.11.0.
 - ✅ **Browser guard** — one-time `console.warn` in `AtlaSentClient` constructor when real browser context detected. Shipped in 2.11.0.
-- **Batch evaluate** — blocked on atlasent-api `/v1/evaluate/batch` endpoint.
-- **Streaming evaluate** — blocked on atlasent-api SSE endpoint.
+- **Batch evaluate** — blocked on the AtlaSent runtime `/v1/evaluate/batch` endpoint.
+- **Streaming evaluate** — blocked on the AtlaSent runtime SSE endpoint.
 - **Sentry breadcrumbs** — stretch goal; deferred to after pilot feedback.
 
 ## Phase 3 — Execution Assurance & Operational Sovereignty (SDK slice)
@@ -138,10 +138,10 @@ assurance.
 
 ## Cross-repo dependencies
 
-- **atlasent-api**: `packages/types/` is the source of truth for wire
-  types; this SDK re-exports. `types-sync` CI in atlasent-api guards
+- **AtlaSent runtime**: `packages/types/` is the source of truth for wire
+  types; this SDK re-exports. `types-sync` CI in the AtlaSent runtime guards
   against drift.
-- **atlasent-console**: imports `@atlasent/sdk` and `@atlasent/types`.
+- **AtlaSent console**: imports `@atlasent/sdk` and `@atlasent/types`.
   Version-lock at the relevant SDK release.
 - **atlasent-action**: bundles `@atlasent/sdk`. Pin at the relevant
   SDK release.

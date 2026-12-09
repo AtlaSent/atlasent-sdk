@@ -94,8 +94,8 @@ PyPI does not allow re-uploads of the same version. Procedure:
 The SDK is publishing for an API surface that's drifted. Do NOT
 bypass with `--no-verify` or skip the job. Either:
 
-- Pin the SDK release to the previous API release tag (`atlasent-api
-  v1.0.0` → SDK v1.0.x), or
+- Pin the SDK release to the previous API release tag (runtime
+  `v1.0.0` → SDK v1.0.x), or
 - Update the contract vectors to match the current API and ship the
   vector update in the same SDK release.
 

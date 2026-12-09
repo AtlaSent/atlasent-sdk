@@ -4,12 +4,12 @@
 implementation.** Prepared per explicit instruction not to start the
 migration: gather the facts needed to decide whether, when, and how —
 not to do it. Everything below is drawn from direct verification against
-`atlasent-sdk`, `atlasent-api`, `atlasent-console`, `atlasent`, and
-`atlasent-gxp-starter` `main` on 2026-08-22.
+`atlasent-sdk`, the AtlaSent runtime, the AtlaSent console, the core contract repository, and
+the GxP starter kit `main` on 2026-08-22.
 
 **Source finding:** `atlasent#345` (T-02) / `canonical-platform-plan.md`
 §T-01 — "`@atlasent/types` name collision between repos." Recommended
-canonical term: `@atlasent/types` = `atlasent-api/packages/types` only;
+canonical term: `@atlasent/types` = `runtime/packages/types` only;
 `atlasent-sdk` imports, never redefines. Estimated effort in that doc:
 **2-3 days.** This package is the validation of that estimate, not an
 assumption of it (see §7).
@@ -19,10 +19,10 @@ assumption of it (see §7).
 ## 0. The headline fact that reframes the whole question
 
 **`@atlasent/types` has never been published to npm.** `npm view
-@atlasent/types` returns a 404. `atlasent-api/.github/workflows/publish-types.yml`
+@atlasent/types` returns a 404. `runtime/.github/workflows/publish-types.yml`
 exists, is real, gated by the `package.release` AtlaSent action, and
 triggers on `types-v*` tags — but no `types-v*` tag has ever been pushed
-(`atlasent-api`'s tag list has no `types-v*` entry). `@atlasent/types`'s
+(the AtlaSent runtime's tag list has no `types-v*` entry). `@atlasent/types`'s
 own `package.json` is at `0.2.0` — pre-1.0.
 
 **Consequence:** T-01 as literally scoped ("add `@atlasent/types` as a
@@ -54,7 +54,7 @@ declares. **The real public-surface number for this migration's scope
 is 68, not 79** — corrected after an earlier draft of this package
 conflated "declared in types.ts" with "publicly exported."
 
-`@atlasent/types` (`atlasent-api/packages/types/src/`) is considerably
+`@atlasent/types` (`runtime/packages/types/src/`) is considerably
 larger: **121 exports** in `index.ts` alone, plus more across
 `authentication-assurance-v1.ts`, `governance.ts`, `governance-agents.ts`,
 `billing-hierarchy.ts`, `assertion-v1.ts`, `governance-release.ts`, and
@@ -124,16 +124,16 @@ Checked across every repo in this session's scope:
 
 | Repo | Real compile-time named-type imports? | What |
 |---|---|---|
-| `atlasent-console` | **No** — every `from '@atlasent/sdk'` hit is inside a template-literal *documentation code snippet* rendered to users, not a real import | Zero breaking exposure |
-| `atlasent-mcp-server`, `atlasent-llm-integrations`, `atlasent-action`, `behavior-insights`, `atlasent-verify`, `atlasent-control-plane` | **No matches found** | Zero breaking exposure (they don't import from `@atlasent/sdk` at all, or use it exclusively via HTTP/CLI) |
-| `atlasent` (core repo) | **Yes**, but only in `examples/src/*.ts` | `AuthorizationDeniedError`, `PermitVerificationError`, `EvaluationPayload` (type-only) — demo/example scripts, typechecked in CI but not shipped runtime code |
-| `atlasent-api` | **Yes — the highest-stakes case** | `packages/api-internal`, `packages/otel`, `packages/mcp-server`, `packages/temporal` import `AtlaSentClient`, `EvaluateResponse`, `VerifyResponse`, `ProductionDeployOptions`, `buildProductionDeployRequest` as real production dependencies (15 files) |
-| `atlasent-gxp-starter` | **Yes**, small | `VQPClient`, `VQPVerifyResponse`, `AtlaSentClient` (2 files) |
+| the AtlaSent console | **No** — every `from '@atlasent/sdk'` hit is inside a template-literal *documentation code snippet* rendered to users, not a real import | Zero breaking exposure |
+| `atlasent-mcp-server`, the framework-middleware repository, `atlasent-action`, `behavior-insights`, `atlasent-verify`, the AtlaSent control plane | **No matches found** | Zero breaking exposure (they don't import from `@atlasent/sdk` at all, or use it exclusively via HTTP/CLI) |
+| the core contract repository | **Yes**, but only in `examples/src/*.ts` | `AuthorizationDeniedError`, `PermitVerificationError`, `EvaluationPayload` (type-only) — demo/example scripts, typechecked in CI but not shipped runtime code |
+| the AtlaSent runtime | **Yes — the highest-stakes case** | `packages/api-internal`, `packages/otel`, `packages/mcp-server`, `packages/temporal` import `AtlaSentClient`, `EvaluateResponse`, `VerifyResponse`, `ProductionDeployOptions`, `buildProductionDeployRequest` as real production dependencies (15 files) |
+| the GxP starter kit | **Yes**, small | `VQPClient`, `VQPVerifyResponse`, `AtlaSentClient` (2 files) |
 
 **Net:** the real external blast radius is narrow and concentrated —
-`atlasent-api`'s own internal packages are the consumer that actually
-matters; `atlasent-gxp-starter` is small; `atlasent` core's exposure is
-example code, not production. `atlasent-console` — despite having the
+The AtlaSent runtime's own internal packages are the consumer that actually
+matters; the GxP starter kit is small; the core repository's exposure is
+example code, not production. The AtlaSent console — despite having the
 most `@atlasent/sdk` string matches — has **zero** real compile-time
 exposure once the documentation-snippet false positives are excluded.
 This is exactly the kind of finding that should change scope, and it
@@ -150,7 +150,7 @@ and decreasing in "how done is T-01, really":
    `@atlasent/types` directly, fix every call site whose shape changed.
    This is what T-01's original wording describes. Breaking for any
    consumer whose imported name or shape changed — narrow blast radius
-   per §2, but real (`atlasent-api`'s 15 files, at minimum).
+   per §2, but real (the AtlaSent runtime's 15 files, at minimum).
 2. **`types.ts` becomes a re-export shim.** Keep every one of the 68
    currently-published export names, but change their *definitions*
    to `export type { X } from '@atlasent/types'` (or a compatible
@@ -195,7 +195,7 @@ mechanical file edit.
   `peerDependency` in practice.
 - `publish-types.yml`'s own "Verify types mirror sync" step
   (`diff packages/types/src/index.ts supabase/functions/_shared/types.ts`)
-  means a stale mirror in `atlasent-api` blocks publishing entirely —
+  means a stale mirror in the AtlaSent runtime blocks publishing entirely —
   worth confirming that mirror is currently in sync before relying on
   the publish path working on the first try.
 
@@ -211,13 +211,13 @@ mechanical file edit.
   package instead of declaring locally is a normal `tsup`/`tsc`
   pattern — no known tooling blocker, but `.d.ts` output should be
   diffed before/after to confirm downstream `.d.ts` consumers (e.g.
-  `atlasent-api`'s `tsc` builds) see no unexpected shape change.
+  the AtlaSent runtime's `tsc` builds) see no unexpected shape change.
   `prepublishOnly` already runs `clean && typecheck && test && build` —
   a real end-to-end gate exists to catch build regressions before an
   actual `npm publish`, which is reassuring for whenever this ships.
 - **CI**: `contract/tools/drift.py` needs to keep passing — it validates
   a narrower but real surface (§1) independent of this refactor.
-- **Cross-repo test impact**: `atlasent-api`'s 15 consumer files
+- **Cross-repo test impact**: the AtlaSent runtime's 15 consumer files
   (`packages/api-internal`, `otel`, `mcp-server`, `temporal`) would need
   their own `tsc`/test runs re-verified against whatever new
   `@atlasent/sdk` version ships — that's a downstream-repo CI concern,
@@ -282,14 +282,14 @@ that:
 - The full 68-vs-121 pairwise shape diff has never been done — the
   actual "is this safe as a re-export" answer for each of the 68 published names
   is unknown, not merely undocumented.
-- `atlasent-api`'s 15-file real consumer surface needs its own
+- the AtlaSent runtime's 15-file real consumer surface needs its own
   post-change verification, which is a second repo's CI, not this
   one's.
 
 A defensible estimate for the **full** sequence in §6 (publish through
 step 5) is closer to **1-2 weeks** including the first-time
 `@atlasent/types` publish, the diff, the drift-detector extension, and
-a downstream verification pass in `atlasent-api` — not 2-3 days. Steps
+a downstream verification pass in the AtlaSent runtime — not 2-3 days. Steps
 1-2 alone (publish + drift-detector extension, both non-breaking) are
 plausibly closer to the original 2-3 day estimate on their own.
 
@@ -300,10 +300,10 @@ plausibly closer to the original 2-3 day estimate on their own.
   field-name-mismatch risk T-02 originally warned about is already
   resolved via `compat.ts`.
 - `atlasent/docs/canonical-platform-plan.md` §T-01.
-- `atlasent-api/.github/workflows/publish-types.yml` — the untested
+- `runtime/.github/workflows/publish-types.yml` — the untested
   publish pipeline.
 - `atlasent-sdk/contract/tools/drift.py` — the existing, narrower drift
   detector.
 - `atlasent-sdk/CLAUDE.md` — "Wire types source of truth is
-  `atlasent-api/packages/types/`. SDK re-exports; never redefines
+  `runtime/packages/types/`. SDK re-exports; never redefines
   independently." (the rule this finding exists to satisfy)

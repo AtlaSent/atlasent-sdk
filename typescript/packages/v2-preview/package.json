@@ -1,7 +1,7 @@
 {
   "name": "@atlasent/sdk-v2-preview",
   "version": "2.0.0-preview.0",
-  "description": "Preview package for the v2 AtlaSent SDK. DO NOT USE IN PRODUCTION — surfaces here are under active design and will change without semver discipline until v2 GA.",
+  "description": "Preview of experimental AtlaSent SDK surfaces, separate from the main SDK. The v2 in the name is an SDK package version, not an AtlaSent product. DO NOT USE IN PRODUCTION: surfaces here are under active design and will change without semver discipline.",
   "license": "Apache-2.0",
   "type": "module",
   "private": true,

@@ -58,7 +58,7 @@ customer's policy to make the acceptance workflow green.
 
 ## Where the facts come from
 
-The policy is atlasent-api `examples/fake-store-refunds/policy.json` on the
+The policy is the runtime's `examples/fake-store-refunds/policy.json` on the
 org's `finance.payment.authorize` bundle; see the Shopify package's README
 for the rule table.
 
@@ -168,7 +168,7 @@ Prevention is about who holds refund rights:
 
 A runtime refund reservation stays `reserved`, counting against any shared
 budget, until AtlaSent records a verified Stripe outcome for it
-(AtlaSent/atlasent-api#4779). Stripe cannot attach an AtlaSent API key, so
+(runtime #4779). Stripe cannot attach an AtlaSent API key, so
 `src/settlement-relay.ts` receives Stripe's refund events and forwards them
 to `POST {ATLASENT_BASE_URL}/v1-assertion-ingest/stripe?connector_id=<id>`.
 
@@ -207,7 +207,7 @@ signature or key.
 ```sh
 STRIPE_SETTLEMENT_WEBHOOK_SECRET=whsec_... ATLASENT_INGEST_API_KEY=ask_test_... \
 ATLASENT_SETTLEMENT_CONNECTOR_ID=<connector uuid> \
-ATLASENT_BASE_URL=https://lwnqpmnxpeyhpxvastku.supabase.co/functions/v1 \
+ATLASENT_BASE_URL=https://<staging-project-ref>.supabase.co/functions/v1 \
 npm run settlement-relay       # :3002/webhooks/stripe/settlement (PORT to change)
 ```
 
@@ -219,7 +219,7 @@ pins the connector (console `/refund-budgets`), every refund event is a final
 
 Not verified: no live Stripe account and no deployed AtlaSent runtime has run
 it. Tests use fake fetches and two local servers, and one local run drove it
-against atlasent-api's real `v1-assertion-ingest` handler with a stubbed
+against the AtlaSent runtime's real `v1-assertion-ingest` handler with a stubbed
 database.
 
 ## Running it (test mode)
@@ -256,7 +256,7 @@ You need three keys, kept apart on purpose:
 | `ATLASENT_API_KEY`, a test key | the gate | `evaluate:write`, `verify:execute`; plus `approvals:read` to resume escalated refunds, with the same key that asked |
 
 1. **Load the policy** onto the AtlaSent test org's `finance.payment.authorize`
-   bundle (atlasent-api `examples/fake-store-refunds/policy.json`), active for
+   bundle (the runtime's `examples/fake-store-refunds/policy.json`), active for
    your `ATLASENT_ENVIRONMENT`.
 2. **Pre-flight**, from `@atlasent/refund-evidence`:
    `npm run preflight -- --probe-policy --probe-escalation`. Decline the $72
@@ -398,11 +398,11 @@ invalidate existing policy/approval bindings. A production adapter must target
 the customer's actual installed action and prove its gate flags and evidence.
 
 The detailed control profile is in the console's Issue refund catalog entry.
-Its review-only policy builder lives in atlasent-api at
+Its review-only policy builder lives in the AtlaSent runtime at
 examples/fake-store-refunds/control-policy-builder.ts. That template never
 allows, and is not silently installed by this adapter.
 
-# Refund execution contract (2026-10-22, atlasent-api#4656)
+# Refund execution contract (2026-10-22, runtime #4656)
 
 What the adapter now enforces at the execution boundary, and what it still
 does not. Proof level: local tests against fakes (`test/execution-contract.test.ts`,
@@ -507,7 +507,7 @@ money), labelled `metadata.atlasent_acceptance_run`:
 
 ```sh
 STRIPE_SETUP_KEY=sk_test_... STRIPE_SECRET_KEY=rk_test_... \
-ATLASENT_API_KEY=... ATLASENT_BASE_URL=https://lwnqpmnxpeyhpxvastku.supabase.co/functions/v1 ATLASENT_ENVIRONMENT=test \
+ATLASENT_API_KEY=... ATLASENT_BASE_URL=https://<staging-project-ref>.supabase.co/functions/v1 ATLASENT_ENVIRONMENT=test \
 STRIPE_ACCEPTANCE_CONFIRM=test-mode npm run acceptance -- --out acceptance-out
 ```
 
@@ -515,7 +515,7 @@ STRIPE_ACCEPTANCE_CONFIRM=test-mode npm run acceptance -- --out acceptance-out
 - The run writes `acceptance-out/report.json` (`atlasent.refund_execution_acceptance.v1`), plus the ledger.
 - **Verdicts:** `pass`, `fail`, or `blocked`. `blocked` means the org's policy did not allow the refund, so the contract was not exercised. It never counts as `pass`.
 - **Exit code:** 0 when every case passes, 1 on any failure, 3 when something was blocked.
-- Live-mode keys are refused, and nothing is deleted. `ATLASENT_BASE_URL` must be the staging runtime (`lwnqpmnxpeyhpxvastku`); any other URL, or none, is refused before any call, since an unset URL would fall back to production.
+- Live-mode keys are refused, and nothing is deleted. `ATLASENT_BASE_URL` must be the AtlaSent staging runtime URL the runner is pinned to; any other URL, or none, is refused before any call, since an unset URL would fall back to production.
 
 The runner's own logic is tested against the fakes (`test/acceptance.test.ts`).
 Those tests are not a test-mode run.
@@ -524,7 +524,7 @@ Those tests are not a test-mode run.
 
 - Order/customer ownership, return or service evidence, line-item
   tax/discount/shipping allocation and credits outside Stripe: not collected.
-  The review-only policy in atlasent-api holds without them.
+  The review-only policy in the AtlaSent runtime holds without them.
 - Cumulative budgets across payments and a runtime-owned reservation: not built
   (runtime work). This ledger is local demo storage.
 - Accounting and tax adjustments, and correlation to them.
@@ -535,7 +535,7 @@ Those tests are not a test-mode run.
 `customer.refund.issue` now requires a durable business request and the runtime
 reservation client. It reserves before evaluation and checks the same liability
 again before Stripe submission, approval resumption and unconfirmed resubmission.
-The dependency is [atlasent-api#4764](https://github.com/AtlaSent/atlasent-api/pull/4764);
+The dependency is runtime #4764;
 deploy and verify that migration/function before adopting this path. Missing,
 expired, exhausted, malformed or unreadable budgets hold execution.
 

@@ -180,7 +180,7 @@ Set up the `AtlaSentClient` with your API key and base URL:
 ```python
 client = AtlaSentClient(
     api_key="ask_live_...",  # from AtlaSent console → Settings → API Keys
-    base_url="https://kttccumlnmdtupgbyfue.supabase.co/functions/v1",
+    base_url="https://api.atlasent.io/functions/v1",  # the default; change it only for a self-hosted runtime
 )
 ```
 

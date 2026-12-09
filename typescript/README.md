@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@atlasent/sdk.svg)](https://www.npmjs.com/package/@atlasent/sdk)
 
-Execution-time authorization for AI agents, in TypeScript. Two methods, zero runtime dependencies, one function call per decision.
+Execution-time authorization for consequential actions, in TypeScript: production changes first, and the same controls for AI agent actions. Two methods, zero runtime dependencies, one function call per decision.
 
 ```bash
 npm i @atlasent/sdk
@@ -62,7 +62,7 @@ AtlaSent is **authorize-before-execute**, not after-the-fact logging. The two-st
 1. **`evaluate()`** asks the policy engine: "should this action run?" Returns a Decision and, when allowed, a single-use **Permit**: a bounded authorization artifact for this one execution attempt. A Permit is not Proof. It says the attempt may proceed. It does not record that the action ran.
 2. **`verifyPermit()`** checks the Permit and consumes it server-side *before* the action executes, so a Permit cannot be replayed. Keep the native side effect unreachable until this check succeeds.
 
-Permit Verification and evidence integrity are separate mechanisms. Verification is a point-in-time check before the effect. Evidence / Proof is the durable record linking the Decision to what executed, and AtlaSent's audit chain is what makes that record tamper-evident. Calling `verifyPermit()` does not by itself make anything tamper-evident. See the root [README](https://github.com/Atlasent/atlasent-sdk#authority-policy-approval-and-permit) for the full vocabulary.
+Permit Verification and evidence integrity are separate mechanisms. Verification is a point-in-time check before the effect. Evidence / Proof is the durable record linking the Decision to what executed, and AtlaSent's audit chain is what makes that record tamper-evident. Calling `verifyPermit()` does not by itself make anything tamper-evident. See the root [README](https://github.com/AtlaSent/atlasent-sdk#authority-policy-approval-and-permit) for the full vocabulary.
 
 **You rarely call them separately.** `deployGate()` wraps both steps for deploy workflows. The Python SDK's `protect()` wraps them for arbitrary actions. Use the raw two-step form only when something external — a human approval, a change-window check — needs to happen *between* evaluate and execute (evaluate → wait → verify → run).
 
@@ -92,7 +92,7 @@ client.verifyPermitById(id)             // POST /v1-permits/{id}/verify
 client.revokePermitById(id, { reason }) // POST /v1-permits/{id}/revoke
 ```
 
-These call the `v1-permits` function (the id is URL-encoded) and read or move a permit's lifecycle status. `verifyPermitById()` is **not** the execution-boundary verifier: it does not check the permit's signature, bindings or replay. Gate execution on `verifyPermit()`. These routes are served by atlasent-api#4522 and work against a runtime that has it deployed.
+These call the `v1-permits` function (the id is URL-encoded) and read or move a permit's lifecycle status. `verifyPermitById()` is **not** the execution-boundary verifier: it does not check the permit's signature, bindings or replay. Gate execution on `verifyPermit()`. These routes work only against a runtime that serves the `v1-permits` lifecycle routes; confirm your runtime does before relying on them.
 
 ## Decision replay
 
@@ -127,7 +127,7 @@ if (result.variance === "DECISION_CHANGED") {
 }
 ```
 
-`/v1/decisions/:id/replay` is alpha per `atlasent-api/docs/STABLE_V2_PROMOTION.md` — wire shapes can shift without a deprecation cycle until it graduates to stable v1.
+`/v1/decisions/:id/replay` is alpha on the AtlaSent runtime: wire shapes can shift without a deprecation cycle until it graduates to stable v1.
 
 ## CI deploy-gate pattern
 

@@ -1,6 +1,6 @@
 # Additive shared refund reservation contract
 
-Implementation dependency: [atlasent-api#4764](https://github.com/AtlaSent/atlasent-api/pull/4764),
+Implementation dependency: runtime #4764,
 `docs/REFUND_SHARED_BUDGETS.md` and its typed route/SQL fixtures. This proposal
 does not modify `/v1-evaluate`, `/v1-verify-permit`, Permit or CDO wire shapes.
 
