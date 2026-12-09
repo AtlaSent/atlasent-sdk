@@ -1,6 +1,6 @@
 # AtlaSent Go SDK v2
 
-[![pkg.go.dev](https://pkg.go.dev/badge/github.com/atlasent-systems-inc/atlasent-sdk/go/v2.svg)](https://pkg.go.dev/github.com/atlasent-systems-inc/atlasent-sdk/go/v2)
+[![pkg.go.dev](https://pkg.go.dev/badge/github.com/AtlaSent/atlasent-sdk/go/v2.svg)](https://pkg.go.dev/github.com/AtlaSent/atlasent-sdk/go/v2)
 
 The official AtlaSent Go SDK: execution-time authorization for consequential
 actions, including AI agent actions.
@@ -11,13 +11,33 @@ a pseudo-version of `main`. Pin a commit if you depend on it.
 ## Installation
 
 ```bash
-go get github.com/atlasent-systems-inc/atlasent-sdk/go/v2@latest
+go get github.com/AtlaSent/atlasent-sdk/go/v2@latest
 ```
+
+### Module path change
+
+The module path is now `github.com/AtlaSent/atlasent-sdk/go/v2`. It used to be
+`github.com/atlasent-systems-inc/atlasent-sdk/go/v2`, named after this
+GitHub organization's former name. No Go version was ever tagged under the old
+path, so only pseudo-versions of `main` exist there.
+
+If you import the old path, change your imports and run `go mod tidy`:
+
+```bash
+grep -rl 'github.com/atlasent-systems-inc/atlasent-sdk/go/v2' --include='*.go' . \
+  | xargs sed -i 's#github.com/atlasent-systems-inc/atlasent-sdk/go/v2#github.com/AtlaSent/atlasent-sdk/go/v2#g'
+go get github.com/AtlaSent/atlasent-sdk/go/v2@latest
+go mod tidy
+```
+
+Do not keep fetching the old path. Go module paths are case-sensitive and the
+old name is not this organization's name any more, so code fetched
+under it would not come from this repository.
 
 ## Quick start
 
 ```go
-import atlasent "github.com/atlasent-systems-inc/atlasent-sdk/go/v2"
+import atlasent "github.com/AtlaSent/atlasent-sdk/go/v2"
 
 client := atlasent.New(atlasent.Options{
     APIKey: os.Getenv("ATLASENT_API_KEY"),

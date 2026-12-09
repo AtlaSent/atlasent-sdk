@@ -44,9 +44,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/AtlaSent-Systems-Inc/atlasent-sdk"
-Repository = "https://github.com/AtlaSent-Systems-Inc/atlasent-sdk"
-Issues = "https://github.com/AtlaSent-Systems-Inc/atlasent-sdk/issues"
+Homepage = "https://github.com/AtlaSent/atlasent-sdk"
+Repository = "https://github.com/AtlaSent/atlasent-sdk"
+Issues = "https://github.com/AtlaSent/atlasent-sdk/issues"
 
 [tool.setuptools.packages.find]
 include = ["atlasent_otel_preview*"]

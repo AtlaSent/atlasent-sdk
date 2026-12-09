@@ -9,7 +9,7 @@
   <packaging>jar</packaging>
   <name>AtlaSent Java SDK</name>
   <description>Java SDK for the AtlaSent execution-time authorization API</description>
-  <url>https://github.com/AtlaSent-Systems-Inc/atlasent-sdk</url>
+  <url>https://github.com/AtlaSent/atlasent-sdk</url>
 
   <properties>
     <!-- Java 17 floor: JUnit 6 (test scope) requires Java 17 to run. -->

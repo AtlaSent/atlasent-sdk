@@ -22,7 +22,7 @@ pack) layer on top of Enforce, never around it.
 
 - TypeScript: `@atlasent/enforce` (npm)
 - Python: `atlasent-enforce` (PyPI)
-- Go (post-GA): `github.com/atlasent-systems-inc/atlasent-sdk/go/enforce`
+- Go (post-GA): `github.com/AtlaSent/atlasent-sdk/go/enforce`
 
 Open: confirm names. The previous `v2-alpha` / `v2-preview` naming is
 left alone (those packages remain as primitives + wire types, not the

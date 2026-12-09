@@ -20,7 +20,7 @@ of the schemas required.
 
 ```bash
 git submodule add \
-  https://github.com/AtlaSent-Systems-Inc/atlasent-sdk-python \
+  https://github.com/AtlaSent/atlasent-sdk-python \
   third_party/atlasent-sdk-python
 git -C third_party/atlasent-sdk-python checkout sdk-suite-v1.0
 git add .gitmodules third_party/atlasent-sdk-python
@@ -40,7 +40,7 @@ tag. Always attributable. No copy drift.
 
 ```bash
 curl -sL \
-  https://github.com/AtlaSent-Systems-Inc/atlasent-sdk-python/archive/refs/tags/sdk-suite-v1.0.tar.gz \
+  https://github.com/AtlaSent/atlasent-sdk-python/archive/refs/tags/sdk-suite-v1.0.tar.gz \
   | tar -xz --strip-components=1 -C third_party/atlasent-contract \
     atlasent-sdk-python-sdk-suite-v1.0/contract
 ```

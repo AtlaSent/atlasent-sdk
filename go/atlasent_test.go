@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/atlasent-systems-inc/atlasent-sdk/go/v2"
+	"github.com/AtlaSent/atlasent-sdk/go/v2"
 )
 
 func newTestClient(t *testing.T, mux *http.ServeMux) *atlasent.Client {

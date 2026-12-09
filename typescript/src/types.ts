@@ -273,7 +273,7 @@ export interface BvsSnapshot {
  * user's behavioral summary. Counts and timestamps only; no raw free-text.
  * Produced by behavior-insights `/api/patterns/summary/:userId` and fetched
  * via `@atlasent/behavior` getStateSummary(). The SDK enforces
- * {@link https://github.com/AtlaSent-Systems-Inc/atlasent-sdk | assertNoRawText}
+ * {@link https://github.com/AtlaSent/atlasent-sdk | assertNoRawText}
  * client-side before returning this shape to callers.
  */
 export interface ConsentClassProjection {
