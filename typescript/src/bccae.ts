@@ -7,7 +7,7 @@
  *   revoke    → POST /v1/bccae/revocations    (bccae:revoke scope)
  *   getEvidence → GET /v1/bccae/evidence/:id  (bccae:audit scope)
  *
- * Spec: atlasent-internal/architecture/BCCAE-architecture.md
+ * Spec: internal BCCAE architecture document (not published).
  * Phase 3 — Execution Assurance. Not a Deploy Gate V1 customer API.
  */
 

@@ -66,7 +66,7 @@ export const SENSITIVE_CATEGORIES: readonly SensitiveCategory[] = [
 ] as const;
 
 // ---------------------------------------------------------------------------
-// Domain types — mirror the model in `bettyc925/hicoach/lib/hicoach/types.ts`.
+// Domain types: mirror the hiCoach app's domain model.
 // ---------------------------------------------------------------------------
 
 export type EmotionalState =
