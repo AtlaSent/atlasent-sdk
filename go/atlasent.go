@@ -26,7 +26,7 @@
 //
 // This is a v2 module. Import as:
 //
-//	github.com/atlasent-systems-inc/atlasent-sdk/go/v2
+//	github.com/AtlaSent/atlasent-sdk/go/v2
 //
 // # Evidence bundles
 //

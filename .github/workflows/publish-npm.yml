@@ -166,9 +166,8 @@ jobs:
       # sends that field and the runtime does not derive it, so the template
       # reading it is unsatisfiable by any atlasent-action caller). The fix
       # is to point this workflow's credential at the tenant that carries
-      # template G — a GitHub secret change, founder-only. Diagnosis with
-      # identifiers: atlasent-internal
-      # planning/PACKAGE_RELEASE_GATE_ORG_TARGETING_2026-09-22.md.
+      # template G (a GitHub secret change for a maintainer). The diagnosis,
+      # with identifiers, is kept in internal records.
       #
       # This was previously gated on `production.deploy`, the wrong
       # protected action for package publication (a release-control

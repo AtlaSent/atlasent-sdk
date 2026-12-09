@@ -77,7 +77,7 @@ SENSITIVE_CATEGORIES: tuple[SensitiveCategory, ...] = (
 )
 
 # ---------------------------------------------------------------------------
-# Domain types — mirror bettyc925/hicoach/lib/hicoach/types.ts
+# Domain types: mirror the hiCoach app's domain model
 # ---------------------------------------------------------------------------
 
 EmotionalState = Literal[

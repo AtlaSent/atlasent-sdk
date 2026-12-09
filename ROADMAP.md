@@ -31,7 +31,7 @@ The SDKs implement the stable AtlaSent **v1** contract
   contract. Adds `client.auth`, `client.scim`, `client.evidenceBundles` sub-clients; TS retries with jitter; browser API key warning; `verifyEvidenceBundle` offline replay.
 - **Python `atlasent` 2.11.0** on PyPI (tag: `python-v2.11.0`) — implements `v1` contract.
   Adds `atlasent.auth`, `atlasent.scim_client`, `atlasent.evidence_bundle`, `atlasent.replay`; unified `DecisionValue` type; `permit_expires_at` on `Permit`; `reasons: list[str]` on `EvaluateResult`.
-- **Go SDK** — **reinstated** at `2.11.0`. `go/` module at `github.com/atlasent-systems-inc/atlasent-sdk/go/v2`. Includes `(*Client).Middleware()` net/http middleware, full `SCIMGroupsClient` (Create/Update/Delete), `put()` helper, `PermitContextKey`. 10 tests green.
+- **Go SDK** — **reinstated** at `2.11.0`. `go/` module at `github.com/AtlaSent/atlasent-sdk/go/v2`. Includes `(*Client).Middleware()` net/http middleware, full `SCIMGroupsClient` (Create/Update/Delete), `put()` helper, `PermitContextKey`. 10 tests green.
 - **Framework guard packages** (`@atlasent/langchain`,
   `@atlasent/llamaindex`, `@atlasent/cursor`) at 1.6.0 — tests green, README +
   LICENSE in place; **not yet published to npm** (blocked on org-wide
@@ -61,7 +61,7 @@ plus the framework guards required for pilot deployments.
    Sync + async clients, `protect()` / `authorize()` / `gate()` /
    `evaluate()` / `verify()`, `@atlasent_guard` + `@async_atlasent_guard`
    decorators, typed errors, `TTLCache`, audit-bundle verification.
-3. **Go SDK** — **reinstated at 2.11.0**. Module path `github.com/atlasent-systems-inc/atlasent-sdk/go/v2`.
+3. **Go SDK** — **reinstated at 2.11.0**. Module path `github.com/AtlaSent/atlasent-sdk/go/v2`.
 4. **`v1`-only API sweep** — done in the 1.x line.
 5. **Offline verifier** — `@atlasent/verify` zero-dep Node CLI +
    library packaged. `verify_audit_bundle()` ships in both

@@ -25,7 +25,7 @@ const ACTION_HASH = "3f".repeat(32);
 const entraArtifact: ApprovalArtifactV1 = {
   version: "approval_artifact.v1",
   approval_id: "apr-0b6c3f0e-5a1d-4c55-9c2e-7a9d2f41e8b3",
-  tenant_id: "923a3b8d-cdaa-4fc7-885f-8d8b11232ca4",
+  tenant_id: "11111111-2222-4333-8444-555555555555",
   action_type: "production.deploy",
   resource_id: "api-service",
   action_hash: ACTION_HASH,

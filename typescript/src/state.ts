@@ -22,12 +22,12 @@
 // 1. StateSource — closed enum, one literal per emitter
 // ──────────────────────────────────────────────────────────────────
 export const STATE_SOURCES = [
-  "hiCoach",     // bettyc925/hicoach            (consumer regulation app)
-  "CalmState",   // atlasent/calm-state          (org-side regulation app)
-  "Echobloom",   // bettyc925/echobloom          (observability — emits from sessions)
-  "FutureBloom", // atlasent/future-bloom-planner (planner — state inferred from plan execution)
-  "LedgersMe",   // bettyc925/ledgers-me         (financial outcomes inform state proxy)
-  "AtlaSent",    // atlasent/atlasent-api        (control-plane derived events)
+  "hiCoach",     // consumer regulation app
+  "CalmState",   // org-side regulation app
+  "Echobloom",   // observability (emits from sessions)
+  "FutureBloom", // planner (state inferred from plan execution)
+  "LedgersMe",   // financial outcomes inform state proxy
+  "AtlaSent",    // control-plane derived events
   "manual",      // operator-entered, no emitter
 ] as const;
 

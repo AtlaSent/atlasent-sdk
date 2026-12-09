@@ -1,15 +1,17 @@
-# Tag convention: go/vX.Y.Z (e.g. go/v1.0.0)
+# Tag convention: go/vX.Y.Z (e.g. go/v2.0.0)
 #
 # Go sub-modules in a mono-repo MUST be tagged with the directory prefix.
+# The module path is declared in go/go.mod and must match exactly (Go
+# module paths are case-sensitive): github.com/AtlaSent/atlasent-sdk/go/v2.
 # pkg.go.dev indexes this module at:
-#   https://pkg.go.dev/github.com/Atlasent/atlasent-sdk/go
+#   https://pkg.go.dev/github.com/AtlaSent/atlasent-sdk/go/v2
 #
 # To release:
-#   git tag go/v1.0.0
-#   git push origin go/v1.0.0
+#   git tag go/v2.0.0
+#   git push origin go/v2.0.0
 #
-# The version after stripping the prefix (v1.0.0) is what consumers specify:
-#   go get github.com/Atlasent/atlasent-sdk/go@v1.0.0
+# The version after stripping the prefix (v2.0.0) is what consumers specify:
+#   go get github.com/AtlaSent/atlasent-sdk/go/v2@v2.0.0
 
 name: Publish Go SDK
 
@@ -108,7 +110,7 @@ jobs:
           # crawled the tag yet — it will catch up on its own.
           GOPROXY=https://proxy.golang.org \
             go list -m \
-            "github.com/Atlasent/atlasent-sdk/go@${{ steps.version.outputs.version }}" \
+            "github.com/AtlaSent/atlasent-sdk/go/v2@${{ steps.version.outputs.version }}" \
             || echo "Proxy indexing in progress — pkg.go.dev will index within minutes"
 
       # ── R4: cosign keyless signing ───────────────────────────────────────
@@ -122,7 +124,7 @@ jobs:
         # fetch from the module proxy) so we can sign it with cosign.
         run: |
           VERSION="${{ steps.version.outputs.version }}"
-          MODULE="github.com/Atlasent/atlasent-sdk/go"
+          MODULE="github.com/AtlaSent/atlasent-sdk/go/v2"
           # GOMODCACHE the zip to a known path
           go mod download -json "${MODULE}@${VERSION}" 2>/dev/null || true
           # Fall back: use the proxy download endpoint directly
@@ -171,6 +173,6 @@ jobs:
           echo "|---|---|" >> "$GITHUB_STEP_SUMMARY"
           echo "| Tag | \`${{ steps.version.outputs.tag }}\` |" >> "$GITHUB_STEP_SUMMARY"
           echo "| Version | \`${{ steps.version.outputs.version }}\` |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Module | \`github.com/Atlasent/atlasent-sdk/go\` |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| pkg.go.dev | https://pkg.go.dev/github.com/Atlasent/atlasent-sdk/go@${{ steps.version.outputs.version }} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Module | \`github.com/AtlaSent/atlasent-sdk/go/v2\` |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| pkg.go.dev | https://pkg.go.dev/github.com/AtlaSent/atlasent-sdk/go/v2@${{ steps.version.outputs.version }} |" >> "$GITHUB_STEP_SUMMARY"
           echo "| Cosign bundle | \`go-module.zip.bundle\` (attached to GitHub release) |" >> "$GITHUB_STEP_SUMMARY"
