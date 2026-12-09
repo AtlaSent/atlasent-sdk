@@ -1,8 +1,7 @@
 # `@atlasent/behavior-emit`
 
-Type-safe, HMAC-SHA256-signed event emitter for AtlaSent consumer apps
-(hiCoach, Echobloom, CalmState, LedgersMe, FutureBloomPlanner) publishing
-into the Behavior Verification System (BVS) ingest pipeline
+Type-safe, HMAC-SHA256-signed event emitter for apps publishing into the
+Behavior Verification System (BVS) ingest pipeline
 (`behavior-insights`). Pairs with `@atlasent/behavior`, which reads the
 aggregates computed from these events.
 
@@ -28,7 +27,8 @@ const emitter = createBehaviorEmitter({
   serviceToken: process.env.BVS_SERVICE_TOKEN, // optional
 });
 
-await emitter.emit('CalmState', {
+// `source` is one of the `BvsSource` values defined in src/types.ts.
+await emitter.emit(source, {
   kind: 'episode',
   subject_id: userId,
   episode_id: episodeId,

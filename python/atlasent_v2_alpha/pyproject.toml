@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "atlasent-v2-alpha"
 version = "2.0.0a1"
-description = "Alpha release of the v2 AtlaSent SDK. API is subject to change between alpha releases — pin exact versions if depending from production code."
+description = "Alpha of experimental AtlaSent SDK surfaces, separate from the main SDK. The v2 in the name is an SDK package version, not an AtlaSent product. The API may change between alpha releases; pin exact versions if depending from production code."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"

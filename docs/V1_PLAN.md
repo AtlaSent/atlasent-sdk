@@ -26,7 +26,7 @@ a pilot API key.
 
 ### Surface parity
 
-- [ ] Every endpoint in `atlasent-api`'s V1 matrix is reachable from
+- [ ] Every endpoint in the AtlaSent runtime's V1 matrix is reachable from
       both SDKs: `evaluate`, `verify-permit`, `session`, `audit/events`,
       `audit/exports`, `audit/verify`, `approvals`, `overrides`,
       `permits/consume`, `permits/revoke`.
@@ -88,7 +88,7 @@ a pilot API key.
       both SDKs in CI. Same input → same output wire bytes.
       (`contract/tests/`, TS `test/contract-vectors.test.ts`, Python
       `tests/test_contract_vectors.py`.)
-- [x] Integration suite hits a dedicated staging `atlasent-api` org
+- [x] Integration suite hits a dedicated staging AtlaSent runtime org
       on each PR. (`.github/workflows/integration.yml`, gated on the
       `STAGING_ATLASENT_API_KEY` secret so fork PRs stay green.)
 - [x] 95%+ line coverage on the TS SDK; matching coverage on Python.

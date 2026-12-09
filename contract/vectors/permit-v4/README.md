@@ -1,7 +1,7 @@
 # pt.v4 permit parity vectors
 
 `vectors.json` holds `pt.v4` COSE Sign1 permit tokens minted by
-**atlasent-api's own** `signPermitV4`. Each `expected_claims` value is what
+**the AtlaSent runtime's own** `signPermitV4`. Each `expected_claims` value is what
 the runtime's own `decodePermitClaimsV4` returns for that token. Both SDK
 decoders must reproduce `expected_claims` exactly:
 
@@ -11,13 +11,13 @@ decoders must reproduce `expected_claims` exactly:
 The `full` vector carries every claim key the runtime encodes (4, 6, 7 and
 -1 to -35). The `negative` vectors must be rejected with the stated reason.
 
-**Generated from:** atlasent-api `ace85ce9b9100f6daac68f01130aaeec3169ddf0`
+**Generated from:** the AtlaSent runtime `ace85ce9b9100f6daac68f01130aaeec3169ddf0`
 (`supabase/functions/_shared/permit-token.ts` and `_shared/cose.ts`).
 
 **Regenerate** after the runtime adds a claim key:
 
 ```sh
-ATLASENT_API_DIR=/path/to/atlasent-api \
+ATLASENT_API_DIR=/path/to/runtime-checkout \
   deno run --allow-read --allow-env --allow-write \
   contract/tools/gen_permit_v4_vectors.ts > contract/vectors/permit-v4/vectors.json
 ```
@@ -44,7 +44,7 @@ The `*_set` documents named in `cases` without a matching accept case
 (`duplicate_kid_set`, `unresolved_ledger_set`, `missing_revoked_set`, ...)
 are untrustworthy key sets: each still holds the live `permit-2026-a` key, and
 both a kid-bearing and a kid-less token must be refused with
-`key_set_untrustworthy` (atlasent-api#4640's `PERMIT_ED25519_PUBLIC_KEYS`
+`key_set_untrustworthy` (runtime #4640's `PERMIT_ED25519_PUBLIC_KEYS`
 rules). `retired_alias_set` and `invalid_bound_alias_set` pin the kid-less
 fallback window rule: the selected key is bounded by every `R2_permit` entry
 sharing its material, while a token naming a kid uses its own entry's window.

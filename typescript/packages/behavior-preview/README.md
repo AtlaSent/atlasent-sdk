@@ -48,7 +48,7 @@ This package never returns raw event text — only aggregate projections. The wi
 - `BvsSnapshot` carries factor-model output + decay confidence — no event-level data.
 - `CategoryAggregate` is per-category counts only.
 
-The same redacted projection that crosses the LedgersMe boundary. Enforced server-side by `behavior-insights`; this package's job is to surface those aggregates without leaking.
+The same redacted projection that crosses a third-party app boundary. Enforced server-side by `behavior-insights`; this package's job is to surface those aggregates without leaking.
 
 ## NotImplementedError stubs
 
@@ -68,8 +68,7 @@ Consumers can import the types and wire up code paths today; the stubs throw at 
 
 - `behavior-insights/V2_ROLLOUT.md` — supplier slice (BI1–BI8)
 - `atlasent-sdk/V2_ROLLOUT.md` — B.SDK9 calls this package out as the dangling dependency
-- `atlasent/V2_BEHAVIOR_CONDITIONING_LAYER.md` (in `atlasent-docs`) — full layer spec
-- `atlasent/V2_DECISIONS.md` — V2-D5 (TS SDK packaging) shapes which package this consolidates into at v2 GA
+- AtlaSent's internal Behavior Conditioning Layer specification and packaging decision (not public)
 
 ## v2 GA path
 

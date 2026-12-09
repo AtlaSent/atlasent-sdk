@@ -91,15 +91,15 @@ Aggregates-only contract: the helper never reads raw event text. The wire shape 
 
 ## Cross-repo dependencies
 
-- **atlasent-api**: `/v1/evaluate/{batch,stream}`, `/v1/graphql`, frozen `EvaluateStreamEvent` schema (Wave A)
-- **atlasent-control-plane**: tenant-flag service; SDK reads flags via small `flagsClient` for client-side fallback behavior on `v2_*=false`
+- **AtlaSent runtime**: `/v1/evaluate/{batch,stream}`, `/v1/graphql`, frozen `EvaluateStreamEvent` schema (Wave A)
+- **AtlaSent control plane**: tenant-flag service; SDK reads flags via small `flagsClient` for client-side fallback behavior on `v2_*=false`
 - **behavior-insights**: BI2 (`pattern_entries` read API), BI3 (sensitive-category aggregates), BI4 (frozen `BvsSnapshot` wire shape)
 - **openaispec**: GraphQL SDL mirror — open question whether to publish as a separate `@atlasent/graphql-schema` package (per `openaispec/V2_ROLLOUT.md`)
 - **atlasent-action**, **langchain-llamaindex-integration**, **atlasent-mcp-server**, **atlasent-examples**, **gxp-starter**: all unblock on B.SDK11 publish
 
 ## Out of scope for Wave B
 
-- Mutating GraphQL — read-only in Wave A; mutations stay on REST (per `atlasent-api/V2_ROLLOUT.md`)
+- Mutating GraphQL — read-only in Wave A; mutations stay on REST (per `runtime/V2_ROLLOUT.md`)
 - TS package split (`@atlasent/sdk-v2` side-by-side) — current direction is in-place major bump (umbrella open question)
 - Temporal Activity wrappers — `v2_temporal` flag is parked; v3 candidate
 - Self-hosted-mode SDK helpers — `v2_self_hosted` flag is parked; v3 candidate

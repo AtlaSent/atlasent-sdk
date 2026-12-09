@@ -51,7 +51,7 @@ These fixtures unblock canonicalization parity for any language /
 runtime, not just the two SDKs already in this repo:
 
 - **Future Go SDK** — load fixtures, replay, assert byte equality.
-- **Server-side reference** in `atlasent-api/_shared/rules.ts` —
+- **Server-side reference** in `runtime/_shared/rules.ts` —
   re-running the fixture suite catches drift the same way the v1
   audit-bundle vectors do for `verify.ts`.
 - **Regulator-side custom verifiers** — anyone writing a custom

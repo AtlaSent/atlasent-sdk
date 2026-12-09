@@ -3,7 +3,7 @@
 This private integration consumes the runtime's existing
 `connector-observation.v1` envelope. The new ingress/receipt implementation and
 contract of record are API #4727,
-`docs/integrations/CONNECTOR_OBSERVE_HANDOFF.md` in atlasent-api.
+`docs/integrations/CONNECTOR_OBSERVE_HANDOFF.md` in the AtlaSent runtime.
 
 `POST /v1-connectors/{id}/observations` is fact ingress, independent of the
 generic event-ingest enforcer. It requires the existing reserved connector-write

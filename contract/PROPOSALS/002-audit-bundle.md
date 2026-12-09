@@ -17,7 +17,7 @@ trust-root architecture:
 
 The SDK implementation work for the hybrid bootstrap + revocation
 enforcement is tracked in
-[`atlasent-sdk#289`](https://github.com/AtlaSent-Systems-Inc/atlasent-sdk/issues/289)
+[`atlasent-sdk#289`](https://github.com/AtlaSent/atlasent-sdk/issues/289)
 and will replace the placeholder PROPOSAL-002 §3.2 "default
 (c) + (d) fallback" recommendation with the now-canonical hybrid
 model.

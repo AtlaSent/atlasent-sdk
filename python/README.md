@@ -3,8 +3,8 @@
 [![PyPI](https://img.shields.io/pypi/v/atlasent.svg)](https://pypi.org/project/atlasent/)
 [![Python versions](https://img.shields.io/pypi/pyversions/atlasent.svg)](https://pypi.org/project/atlasent/)
 
-**Execution-time authorization for AI agents.** One call before a sensitive
-action runs. Fail-closed by design — no action proceeds without an explicit,
+**Execution-time authorization for consequential actions**, from production
+changes to AI agent actions. One call before a sensitive action runs. Fail-closed by design — no action proceeds without an explicit,
 verified permit.
 
 ```bash
@@ -275,8 +275,8 @@ from atlasent import protect, evaluate, verify
 permit's lifecycle status. `verify_permit_by_id()` is **not** the
 execution-boundary verifier: it does not check the permit's signature,
 bindings or replay. Gate execution on `protect()` or `verify()`.
-These routes are served by atlasent-api#4522 and work against a runtime that
-has it deployed.
+These routes work only against a runtime that serves the `v1-permits`
+lifecycle routes; confirm your runtime does before relying on them.
 
 ### Decision replay
 
@@ -314,9 +314,8 @@ callers can always branch on the variance kind without try/except plumbing.
 Async parity: `AsyncAtlaSentClient.replay(*, evaluation_id=...)` mirrors the
 sync surface exactly.
 
-`/v1/decisions/:id/replay` is alpha per
-`atlasent-api/docs/STABLE_V2_PROMOTION.md` — wire shapes can shift without a
-deprecation cycle until it graduates to stable v1.
+`/v1/decisions/:id/replay` is alpha on the AtlaSent runtime: wire shapes can
+shift without a deprecation cycle until it graduates to stable v1.
 
 ### Deprecated convenience wrappers
 

@@ -1,12 +1,15 @@
 # AtlaSent SDKs
 
-SDK layer for AtlaSent — thin wrappers around atlasent-api. Python (`atlasent` on PyPI) and TypeScript (`@atlasent/sdk` on npm), plus framework guards.
+SDK layer for AtlaSent: thin wrappers around the AtlaSent API. Python (`atlasent` on PyPI) and TypeScript (`@atlasent/sdk` on npm), plus framework guards.
 
 [![PyPI](https://img.shields.io/pypi/v/atlasent.svg)](https://pypi.org/project/atlasent/)
 [![npm](https://img.shields.io/npm/v/@atlasent/sdk.svg)](https://www.npmjs.com/package/@atlasent/sdk)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE)
 
-**AtlaSent is security and organizational authority infrastructure for consequential actions by people, software, and AI.**
+**AtlaSent is authorization infrastructure for consequential actions.** Start with production changes
+([Production Change Protection](https://www.atlasent.io/production-change?utm_source=sdk&utm_medium=readme)),
+then extend the same controls to AI agents
+([AI Action Protection](https://www.atlasent.io/ai-actions?utm_source=sdk&utm_medium=readme)).
 
 These SDKs add that check to your own code in Python or TypeScript, right before a consequential action runs:
 
@@ -16,8 +19,10 @@ These SDKs add that check to your own code in Python or TypeScript, right before
 
 ## Start with the free tools
 
-- [AI Permission Check](https://www.atlasent.io/ai-permission-check?utm_source=sdk&utm_medium=readme) — review the stated capabilities of an MCP tool manifest in your browser.
+- [Change Check](https://www.atlasent.io/change-check?utm_source=sdk&utm_medium=readme): paste a public GitHub pull request and see which revision was approved and which checks ran on the code that merged.
 - [Approval Tester](https://www.atlasent.io/approval-tester?utm_source=sdk&utm_medium=readme) — test an example approval rule before integrating it.
+- [Change control self-check](https://www.atlasent.io/production-change-check?utm_source=sdk&utm_medium=readme): five questions on whether a production change could bypass your approvals.
+- [AI Permission Check](https://www.atlasent.io/ai-permission-check?utm_source=sdk&utm_medium=readme) — review the stated capabilities of an MCP tool manifest in your browser.
 - [Free tools](https://www.atlasent.io/free-tools?utm_source=sdk&utm_medium=readme) — choose the check that matches your work.
 
 Start with a test environment and follow the [public quickstart](https://docs.atlasent.io/quickstart/overview). These checks do not issue production authorization or prove enforcement. A signed decision or verified permit is not proof that a native effect occurred.
@@ -70,6 +75,15 @@ Action proposed
 SDK SemVer is independent of the stable AtlaSent `/v1-*` platform contract. A
 package major version does not create a separate AtlaSent product generation.
 
+## Plans
+
+The SDKs are open source (Apache-2.0) and free to use. Hosted decisions need an
+API key: a free account includes a monthly allowance of hosted checks. Team
+Cloud adds shared policies and hosted approvals for a team, and Enterprise
+covers organization-wide protection. See
+[atlasent.io/pricing](https://www.atlasent.io/pricing?utm_source=sdk&utm_medium=readme)
+for what each plan includes and costs.
+
 ## Get an API key
 
 1. Create an account at **[console.atlasent.io/auth/sign-up](https://console.atlasent.io/auth/sign-up?utm_source=sdk&utm_medium=readme)**.
@@ -108,8 +122,8 @@ run_deploy()
 ## TypeScript quick start
 
 Some SDK helpers preserve historical names for compatibility. For example,
-`deployGate()` is an SDK helper name; customer-facing product language uses
-**Deploy Gate** and the canonical Action Type remains
+`deployGate()` is an SDK helper name; the product it supports is
+**Production Change Protection**, and the canonical Action Type remains
 `production.deploy`.
 
 ```ts
@@ -177,8 +191,11 @@ workflows. Agent identity, tool access, delegation, or a human Approval can all
 be relevant facts; none of them alone establishes that the organization
 currently authorizes this exact consequential Action.
 
-For MCP-compatible hosts, use the public
-[`atlasent-mcp-server`](https://github.com/Atlasent/atlasent-mcp-server).
+This is the developer path to **AI Action Protection**. For MCP-compatible
+hosts, use the public
+[`atlasent-mcp-server`](https://github.com/AtlaSent/atlasent-mcp-server). Its
+local mode is a demo, not enforcement; to block calls on your own machine
+without an account, use its MCP Gate or Claude Code agent guard.
 A framework wrapper or prompt instruction is not by itself a non-bypassable Gate.
 Security claims belong to the actual execution topology that controls the native
 side effect.
@@ -186,13 +203,14 @@ side effect.
 ## GitHub Actions
 
 For CI/CD integration, use the public
-[`atlasent-action`](https://github.com/Atlasent/atlasent-action).
+[`atlasent-action`](https://github.com/AtlaSent/atlasent-action).
 It can derive GitHub execution facts and place the AtlaSent authorization /
 Permit-verification path before a governed deployment or other consequential CI
 step.
 
-The public product label for this use case is **Deploy Gate**;
-historical Action/SDK/repository names may remain for compatibility.
+This is the GitHub Actions path for **Production Change Protection**; see the
+[deploy gate guide](https://docs.atlasent.io/deploy-gate). Historical
+Action/SDK/repository names may remain for compatibility.
 
 ## Wire contract
 
@@ -250,11 +268,11 @@ describe those modes as enforced execution protection.
 ## Independent evidence verification
 
 The public
-[`atlasent-verify`](https://github.com/Atlasent/atlasent-verify)
+[`atlasent-verify`](https://github.com/AtlaSent/atlasent-verify)
 repository contains the standalone offline evidence verifier and its public
 canonical-form contract. Public verifier keys, revocations, and trust-root
 material are published in
-[`atlasent-keys`](https://github.com/Atlasent/atlasent-keys).
+[`atlasent-keys`](https://github.com/AtlaSent/atlasent-keys).
 
 These repositories are public so a customer or reviewer can inspect applicable
 verification material without private AtlaSent infrastructure.
@@ -308,10 +326,10 @@ merely log a Decision and continue.
 
 ## Public ecosystem
 
-- [`atlasent-action`](https://github.com/Atlasent/atlasent-action) — GitHub Actions integration for production-change authorization
-- [`atlasent-mcp-server`](https://github.com/Atlasent/atlasent-mcp-server) — MCP authorize-before-execute integration
-- [`atlasent-verify`](https://github.com/Atlasent/atlasent-verify) — independent offline evidence verifier
-- [`atlasent-keys`](https://github.com/Atlasent/atlasent-keys) — public verification material
+- [`atlasent-action`](https://github.com/AtlaSent/atlasent-action) — GitHub Actions integration for production-change authorization
+- [`atlasent-mcp-server`](https://github.com/AtlaSent/atlasent-mcp-server) — MCP authorize-before-execute integration
+- [`atlasent-verify`](https://github.com/AtlaSent/atlasent-verify) — independent offline evidence verifier
+- [`atlasent-keys`](https://github.com/AtlaSent/atlasent-keys) — public verification material
 
 ## License
 

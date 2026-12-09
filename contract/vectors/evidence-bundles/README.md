@@ -23,4 +23,4 @@ Regenerate deterministically (fixed Ed25519 seed) with:
 python3 contract/vectors/evidence-bundles/_generate.py
 ```
 
-See `atlasent-docs/architecture/evidence-bundles-spec.md` §4–§5 for the format.
+See `architecture-docs/architecture/evidence-bundles-spec.md` §4–§5 for the format.
