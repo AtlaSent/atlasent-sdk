@@ -31,10 +31,10 @@ dependencies = [
 
 [project.optional-dependencies]
 verify = [
-    "cryptography>=51.0.0",
+    "cryptography>=51.0.1",
 ]
 dev = [
-    "cryptography>=51.0.0",
+    "cryptography>=51.0.1",
     "cffi>=2.1.1",
     "pytest>=9.2.0",
     "pytest-mock>=3.17.0",
