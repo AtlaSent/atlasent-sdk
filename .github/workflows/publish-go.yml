@@ -29,12 +29,12 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Before anything else: refuse unless the dispatcher (and anyone
       # re-running this attempt) is on .github/production-dispatchers.json.
       - name: Production dispatcher must be on the allowlist
         uses: ./.github/actions/production-dispatcher-check
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           # Read from go.mod (go 1.25.0 + toolchain go1.25.14) instead of a
           # hard-coded version: this pinned '1.22' while go.mod required
@@ -54,14 +54,14 @@ jobs:
       id-token: write   # required for cosign keyless signing (Sigstore OIDC)
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Before anything else: refuse unless the dispatcher (and anyone
       # re-running this attempt) is on .github/production-dispatchers.json.
       - name: Production dispatcher must be on the allowlist
         uses: ./.github/actions/production-dispatcher-check
 
-      - uses: actions/setup-go@v7
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           # Read from go.mod (go 1.25.0 + toolchain go1.25.14) instead of a
           # hard-coded version: this pinned '1.22' while go.mod required
@@ -79,7 +79,7 @@ jobs:
       # see those files' comments). Corrected here to match, rather than
       # left in a permanently-guaranteed-deny state.
       - name: AtlaSent release gate
-        uses: Atlasent/atlasent-action@v1
+        uses: Atlasent/atlasent-action@dffbc7571e427653efd4996026d3f5dac693ccf1 # v1.12.0
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -115,7 +115,7 @@ jobs:
 
       # ── R4: cosign keyless signing ───────────────────────────────────────
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
         with:
           cosign-release: 'v2.4.1'
 
