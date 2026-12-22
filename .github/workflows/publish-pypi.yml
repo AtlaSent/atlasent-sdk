@@ -32,10 +32,10 @@ jobs:
       run:
         working-directory: python
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -62,7 +62,7 @@ jobs:
       run:
         working-directory: python
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Before anything else: refuse unless the dispatcher (and anyone
       # re-running this attempt) is on .github/production-dispatchers.json.
@@ -70,7 +70,7 @@ jobs:
         uses: ./.github/actions/production-dispatcher-check
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
@@ -153,7 +153,7 @@ jobs:
       # able to reach allow the same way, assuming this workflow's org
       # policy otherwise matches.
       - name: AtlaSent release gate
-        uses: Atlasent/atlasent-action@v1
+        uses: Atlasent/atlasent-action@dffbc7571e427653efd4996026d3f5dac693ccf1 # v1.12.0
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -201,7 +201,7 @@ jobs:
           /tmp/smoke/bin/python -c 'from atlasent import protect, authorize, AtlaSentClient, AsyncAtlaSentClient, AtlaSentError, AtlaSentDeniedError'
 
       - name: Publish to PyPI (trusted publisher, OIDC)
-        uses: pypa/gh-action-pypi-publish@release/v1
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: python/dist/
           # PEP 740 attestations are generated and uploaded by default.

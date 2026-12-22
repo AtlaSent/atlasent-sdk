@@ -27,10 +27,10 @@ jobs:
       run:
         working-directory: typescript
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
@@ -48,7 +48,7 @@ jobs:
       # tsup 9 builds require Node >=22.18; tests above still cover Node 20.
       - name: Use Node.js 22 for the root SDK build
         if: matrix.node-version == '20.x'
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22.x"
 
@@ -71,7 +71,7 @@ jobs:
       run:
         working-directory: typescript
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Before anything else: refuse unless the dispatcher (and anyone
       # re-running this attempt) is on .github/production-dispatchers.json.
@@ -79,7 +79,7 @@ jobs:
         uses: ./.github/actions/production-dispatcher-check
 
       - name: Use Node.js 22
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22.x"
           cache: npm
@@ -174,7 +174,7 @@ jobs:
       # inconsistency vs. publish-pypi.yml, corrected here rather than
       # worked around via workflow_dispatch or a gate bypass).
       - name: AtlaSent release gate
-        uses: Atlasent/atlasent-action@v1
+        uses: Atlasent/atlasent-action@dffbc7571e427653efd4996026d3f5dac693ccf1 # v1.12.0
         env:
           ATLASENT_API_KEY: ${{ secrets.ATLASENT_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -204,7 +204,7 @@ jobs:
 
       # ── R4: cosign keyless signing ───────────────────────────────────
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@398d4b0eeef1380460a10c8013a76f728fb906ac # v3.9.1
         with:
           cosign-release: 'v2.4.1'
 
@@ -228,7 +228,7 @@ jobs:
             "${TARBALL}"
 
       - name: Upload signature bundle as workflow artifact
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-tarball-cosign-bundle
           path: typescript/${{ env.TARBALL }}.bundle
