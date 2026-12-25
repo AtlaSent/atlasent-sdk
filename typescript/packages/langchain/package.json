@@ -9,13 +9,25 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "LICENSE"],
-  "engines": { "node": ">=20" },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsup",
     "clean": "rm -rf dist",
@@ -24,7 +36,16 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
-  "keywords": ["atlasent", "langchain", "authorization", "middleware", "agent-security", "guardrails", "ai-agent-gating", "llm-security"],
+  "keywords": [
+    "atlasent",
+    "langchain",
+    "authorization",
+    "middleware",
+    "agent-security",
+    "guardrails",
+    "ai-agent-gating",
+    "llm-security"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AtlaSent/atlasent-sdk.git",
@@ -42,7 +63,7 @@
     "@types/node": "^25.6.0",
     "tsup": "^8.0.2",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.5"
+    "vitest": "^4.1.12"
   },
   "overrides": {
     "esbuild": "^0.28.1"
