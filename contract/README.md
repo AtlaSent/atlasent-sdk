@@ -165,6 +165,7 @@ wire format. Current drafts:
 - [001 — Streaming `/v1-evaluate`](./PROPOSALS/001-streaming-evaluate.md)
 - [002 — Offline audit-bundle format](./PROPOSALS/002-audit-bundle.md)
 - [003 — `@atlasent/types` npm package](./PROPOSALS/003-atlasent-types.md)
+- [005: The calls version 3 of the SDKs makes](./PROPOSALS/005-version-3-wire.md)
 
 Once a proposal is accepted, its wire format moves into
 `schemas/` + `openapi.yaml` and the proposal doc is archived with a

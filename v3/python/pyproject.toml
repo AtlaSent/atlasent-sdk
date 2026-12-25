@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "atlasent"
+dynamic = ["version"]
+description = "Asks AtlaSent whether an action should run, and runs it only once it's allowed and its permit verifies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "AtlaSent Systems Inc." }]
+keywords = ["atlasent", "authorization", "approval", "permits", "ai-agents", "fail-closed"]
+classifiers = [
+    # PyPI refuses an upload that says this.
+    "Private :: Do Not Upload",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://www.atlasent.io"
+
+[tool.hatch.version]
+path = "src/atlasent/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/atlasent"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/atlasent", "README.md", "UPGRADING.md", "LICENSE", "pyproject.toml"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"

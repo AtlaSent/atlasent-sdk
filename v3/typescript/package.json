@@ -1,0 +1,26 @@
+{
+  "name": "@atlasent/sdk",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Asks AtlaSent whether an action should run, and runs it only once it's allowed and its permit verifies.",
+  "keywords": ["atlasent", "authorization", "approval", "permits", "ai-agents", "fail-closed"],
+  "homepage": "https://www.atlasent.io",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "UPGRADING.md"],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.0"
+  }
+}
