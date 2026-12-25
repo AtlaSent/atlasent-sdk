@@ -9,9 +9,9 @@ import pickle
 import threading
 import traceback
 import unittest
+import unittest.mock
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any, AsyncIterator, Iterator, cast
-from unittest import mock
 
 from atlasent import AtlaSent, AtlaSentError, EvaluateRequest, ExecutionUnconfirmedError, NotAuthorisedError, Response, Transport
 from atlasent._client import resolve_base_url, retry_wait_seconds
@@ -57,7 +57,7 @@ class Quick(unittest.TestCase):
     """No test waits out a retry."""
 
     def setUp(self) -> None:
-        patch = mock.patch("atlasent._client.retry_wait_seconds", return_value=0.0)
+        patch = unittest.mock.patch("atlasent._client.retry_wait_seconds", return_value=0.0)
         patch.start()
         self.addCleanup(patch.stop)
         self.ran: list[Any] = []
@@ -270,7 +270,8 @@ class WontRun(Quick):
     """Functions that only make something for later."""
 
     def test_are_refused_before_anything_is_asked(self) -> None:
-        async def later(_value: Any) -> None: ...
+        async def later(_value: Any) -> None:
+            pass
 
         def steps(_value: Any) -> Iterator[int]:
             yield 1
@@ -279,7 +280,8 @@ class WontRun(Quick):
             yield 1
 
         class Later:
-            async def __call__(self, _value: Any) -> None: ...
+            async def __call__(self, _value: Any) -> None:
+                pass
 
         for wrong in (later, steps, both, functools.partial(steps), Later(), None):
             fake = Fake(PROCEED, EXACT, RECORDED)
@@ -293,7 +295,8 @@ class WontRun(Quick):
             self.assertEqual(fake.calls, [])
 
     def test_arent_reported_as_run_when_only_handed_back(self) -> None:
-        async def later() -> None: ...
+        async def later() -> None:
+            pass
 
         async def both() -> AsyncIterator[int]:
             yield 1
@@ -326,6 +329,7 @@ class Locals(Quick):
 
         attempts: list[Any] = [
             lambda: protect(OSError("down")),
+            lambda: protect(RuntimeError("a broken transport")),
             lambda: protect(403),
             lambda: protect(PROCEED, 409),
             lambda: protect(STOP, idempotency_key="two words"),
@@ -406,9 +410,9 @@ class Settings(unittest.TestCase):
         for bad in ["", "atlasent.example.com", "ftp://x", "http://atlasent.example.com", "http://127.0.0.1.example.com", "http://localhost.example.com", "https://u:p@x.example", "https://x.example?a", "https://x.example/#a", "https://", "https://x.example:port", "https://x.example/\nHost: y", "http://localhost\\@evil.example", "http://127.0.0.1:80@evil.example"]:
             with self.subTest(bad), self.assertRaises(ValueError):
                 resolve_base_url(bad)
-        with mock.patch.dict(os.environ, {"ATLASENT_URL": "https://env.example"}):
+        with unittest.mock.patch.dict(os.environ, {"ATLASENT_URL": "https://env.example"}):
             self.assertEqual(resolve_base_url(None), "https://env.example")
-        with mock.patch.dict(os.environ, clear=True), self.assertRaisesRegex(ValueError, "base_url is required"):
+        with unittest.mock.patch.dict(os.environ, clear=True), self.assertRaisesRegex(ValueError, "base_url is required"):
             AtlaSent("k")
 
     def test_the_key_is_needed_and_never_shown(self) -> None:
@@ -476,7 +480,7 @@ class OverHttp(unittest.TestCase):
             server.server_close()
 
     def test_sends_only_what_it_says_and_never_through_a_proxy_on_this_machine(self) -> None:
-        with self.serving(200, {}, json.dumps(STOP).encode()) as (address, seen), mock.patch.dict(os.environ, {"http_proxy": "http://127.0.0.1:1", "HTTP_PROXY": "http://127.0.0.1:1"}):
+        with self.serving(200, {}, json.dumps(STOP).encode()) as (address, seen), unittest.mock.patch.dict(os.environ, {"http_proxy": "http://127.0.0.1:1", "HTTP_PROXY": "http://127.0.0.1:1"}):
             os.environ.pop("no_proxy", None)
             os.environ.pop("NO_PROXY", None)
             self.assertEqual(AtlaSent("k", address, retries=0).evaluate(REQUEST, "one")["outcome"], "stop")

@@ -208,6 +208,7 @@ class AtlaSent:
         except OSError:
             return None
         finally:
+            # They hold the key. An unexpected error keeps this frame, and an error reporter may record what's in it.
             del headers
 
     def evaluate(self, request: EvaluateRequest, idempotency_key: str | None = None) -> Decision:
