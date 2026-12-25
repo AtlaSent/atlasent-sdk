@@ -29,7 +29,7 @@ dependencies = [
     # Floor stays at 1.4.0 until v1.5.0 publishes (PR #83). Bump to
     # >=1.5.0 once that merges so adopters can't accidentally install
     # against a pre-listAuditEvents v1.
-    "atlasent>=1.4.0",
+    "atlasent>=1.4.0,<3",
     "opentelemetry-api>=1.20.0",
 ]
 

@@ -39,7 +39,7 @@ classifiers = [
 # an unexpected keyword argument 'state_snapshot'. This README already
 # documented ">= 2.15.0 peer dependency" (see "## Version" below); the
 # installable constraint just hadn't matched it.
-dependencies = ["atlasent>=2.15.0"]
+dependencies = ["atlasent>=2.15.0,<3"]
 
 [project.optional-dependencies]
 dev = [
