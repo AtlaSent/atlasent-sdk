@@ -26,7 +26,7 @@ classifiers = [
 # - atlasent (v1) for protect()
 # - temporalio for activity.info()
 dependencies = [
-    "atlasent>=1.4.0",
+    "atlasent>=1.4.0,<3",
     "temporalio>=1.0.0",
 ]
 

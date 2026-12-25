@@ -32,7 +32,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "atlasent>=1.4.0",
+    "atlasent>=1.4.0,<3",
     "jsonschema>=4.0.0",
     "pytest>=7.0",
     "pytest-cov>=4.1.0",
