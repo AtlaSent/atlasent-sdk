@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.22.0 — Requires Python 3.10 or later. Users upgrading from 2.18.0 on Python 3.9 must upgrade Python first. The verifier CLI now supports --help.
+
 ### Fixed: `key_self()` accepts a key with no stored rate limit (contract-conforming)
 
 `GET /v1-api-key-self` is now served by the runtime (atlasent-api#4632); before
