@@ -1,0 +1,110 @@
+{
+  "about": "What both SDKs send, byte for byte: RFC 8785 canonical JSON. `json` is the payload as a caller has it, `canonical` is what's sent and what the permit binds, and `refused` can't be sent exactly, so nothing is sent. Both SDKs are tested against this file.",
+  "payloads": [
+    {
+      "name": "a refund",
+      "json": "{\"order\":\"7781\",\"amount\":40,\"currency\":\"USD\"}",
+      "canonical": "{\"amount\":40,\"currency\":\"USD\",\"order\":\"7781\"}",
+      "sha256": "2f11b347bec5a0246559d8c00a745c9f24c6394374fb56ef1b64909bf2b15718"
+    },
+    {
+      "name": "empty",
+      "json": "{}",
+      "canonical": "{}",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "fields in any order, nested",
+      "json": "{\"z\":{\"b\":1,\"a\":[{\"d\":4,\"c\":3}]},\"a\":null,\"m\":true,\"k\":false}",
+      "canonical": "{\"a\":null,\"k\":false,\"m\":true,\"z\":{\"a\":[{\"c\":3,\"d\":4}],\"b\":1}}",
+      "sha256": "a74ab6821bdaafe787844ff0d4fa0650c81b2a6de6a202cd2be7665e9232f78b"
+    },
+    {
+      "name": "whole numbers written as decimals",
+      "json": "{\"a\":40.0,\"b\":-0.0,\"c\":0,\"d\":-7,\"e\":1E2}",
+      "canonical": "{\"a\":40,\"b\":0,\"c\":0,\"d\":-7,\"e\":100}",
+      "sha256": "e6cfbaaf2f70590ba7181c992ba5007860e485c010be58b35b0904166ed76a5f"
+    },
+    {
+      "name": "decimals",
+      "json": "{\"a\":0.1,\"b\":19.99,\"c\":-1.5,\"d\":0.30000000000000004,\"e\":123456.789}",
+      "canonical": "{\"a\":0.1,\"b\":19.99,\"c\":-1.5,\"d\":0.30000000000000004,\"e\":123456.789}",
+      "sha256": "31ed3cf071a7935a7fce9a17093024dc0b38293408e249a7abcf182b52d0e4a9"
+    },
+    {
+      "name": "very small and very large",
+      "json": "{\"a\":1e-6,\"b\":1e-7,\"c\":-1.5e-7,\"d\":5e-324,\"e\":0.000123,\"f\":4503599627370497.5}",
+      "canonical": "{\"a\":0.000001,\"b\":1e-7,\"c\":-1.5e-7,\"d\":5e-324,\"e\":0.000123,\"f\":4503599627370498}",
+      "sha256": "2da562d95ab551bd2a0dbaa404edd453b3203df93d5a67fb9eaa5fc770347669"
+    },
+    {
+      "name": "the largest whole numbers that are exact",
+      "json": "{\"a\":9007199254740991,\"b\":-9007199254740991}",
+      "canonical": "{\"a\":9007199254740991,\"b\":-9007199254740991}",
+      "sha256": "579a5da586563fcc9f44036aeb24417d1f1b345df6ad8fdddbf1e948e6787c64"
+    },
+    {
+      "name": "text that needs escaping",
+      "json": "{\"q\":\"say \\\"hi\\\"\\\\\",\"n\":\"\\n\\r\\t\\b\\f\",\"c\":\"\\u0001\\u001f\\u007f\",\"s\":\"a/b\",\"html\":\"</script>&\"}",
+      "canonical": "{\"c\":\"\\u0001\\u001f\",\"html\":\"</script>&\",\"n\":\"\\n\\r\\t\\b\\f\",\"q\":\"say \\\"hi\\\"\\\\\",\"s\":\"a/b\"}",
+      "sha256": "12b71dc3934297f8c74305b5f227c076aeb13a0889de0ecc5c80d23039092925"
+    },
+    {
+      "name": "text in any language",
+      "json": "{\"a\":\"café\",\"b\":\"日本語\",\"c\":\"😀\",\"d\":\"\\u2028\\u2029\",\"e\":\"e\\u0301\"}",
+      "canonical": "{\"a\":\"café\",\"b\":\"日本語\",\"c\":\"😀\",\"d\":\"  \",\"e\":\"é\"}",
+      "sha256": "18d52d8e238bedc8ec4f92c99061e3a9da8801dd137a2730d43109e73a6c51ec"
+    },
+    {
+      "name": "field names sorted by UTF-16, not by code point",
+      "json": "{\"\\ufb33\":1,\"😀\":2,\"é\":3,\"a\":4,\"B\":5,\"10\":6,\"9\":7,\"\":8}",
+      "canonical": "{\"\":8,\"10\":6,\"9\":7,\"B\":5,\"a\":4,\"é\":3,\"😀\":2,\"דּ\":1}",
+      "sha256": "d6262d9e6fc1e17d22624cf51c2f3114069e342ad874a01d294e7a08e810d41d"
+    },
+    {
+      "name": "lists keep their order",
+      "json": "{\"list\":[3,1,2,[],{},null,\"x\"]}",
+      "canonical": "{\"list\":[3,1,2,[],{},null,\"x\"]}",
+      "sha256": "428d18b54b792138163c67c3c22c72b6950353a51063a0edf877f205474f5646"
+    }
+  ],
+  "refused": [
+    {
+      "name": "a whole number too large to be exact",
+      "json": "{\"id\":9007199254740993}"
+    },
+    {
+      "name": "the first whole number that isn't safe",
+      "json": "{\"id\":-9007199254740992}"
+    },
+    {
+      "name": "a very large whole number written as a decimal",
+      "json": "{\"id\":1e21}"
+    },
+    {
+      "name": "half of a character",
+      "json": "{\"t\":\"\\ud83d\"}"
+    },
+    {
+      "name": "half of a character in a field name",
+      "json": "{\"\\udc00\":1}"
+    }
+  ],
+  "requests": [
+    {
+      "name": "evaluate",
+      "route": "POST /v1/evaluate",
+      "body": "{\"action\":\"refund.issue\",\"actor\":\"billing-worker\",\"payload\":{\"amount\":40,\"currency\":\"USD\",\"order\":\"7781\"}}"
+    },
+    {
+      "name": "verify",
+      "route": "POST /v1/verify-permit",
+      "body": "{\"action\":\"refund.issue\",\"payload\":{\"amount\":40,\"currency\":\"USD\",\"order\":\"7781\"},\"permit\":\"permit-token\"}"
+    },
+    {
+      "name": "report",
+      "route": "POST /v1/execution-results",
+      "body": "{\"permit_id\":\"pmt_1\",\"status\":\"succeeded\"}"
+    }
+  ]
+}
