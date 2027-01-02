@@ -78,7 +78,7 @@ package major version does not create a separate AtlaSent product generation.
 ## Plans
 
 The SDKs are open source (Apache-2.0) and free to use. Hosted decisions need an
-API key: a free account includes a monthly allowance of hosted checks. Team
+API key issued for your workspace. Check your plan for hosted limits. Team
 Cloud adds shared policies and hosted approvals for a team, and Enterprise
 covers organization-wide protection. See
 [atlasent.io/pricing](https://www.atlasent.io/pricing?utm_source=sdk&utm_medium=readme)
@@ -86,7 +86,7 @@ for what each plan includes and costs.
 
 ## Get an API key
 
-1. Create an account at **[console.atlasent.io/auth/sign-up](https://console.atlasent.io/auth/sign-up?utm_source=sdk&utm_medium=readme)**.
+1. **[Request hosted workspace access](https://www.atlasent.io/contact?utm_source=sdk&utm_medium=readme)**.
 2. In the console, open **API keys** and create a key with the `evaluate:write`
    and `verify:execute` scopes.
 3. Export it as `ATLASENT_API_KEY`.
